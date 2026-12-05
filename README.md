@@ -68,7 +68,7 @@ cp -r .claude/commands your-project/.claude/
 When a chat gets long, type `/handoff`. The agent writes a short note and stops. Start a fresh,
 cheap chat from the note.
 
-### 5. Put a limit on every job (5 minutes)
+### 5. Put a limit on every job, and three strikes on every retry (5 minutes)
 
 For anything that runs without you watching (cron jobs, loops, background agents):
 
@@ -82,6 +82,16 @@ with guard.run("nightly-summary"):     # stops with SpendCapReached when the lim
 
 The count lives in a file, so a restart can't reset it. Jobs nobody listed still get a default limit.
 
+And give every retry loop three strikes. Same input fails three times? Stop and tell a human:
+
+```python
+from three_strikes import ThreeStrikes
+
+strikes = ThreeStrikes("state/strikes.json")
+if strikes.allow("shrink-index", index_text):   # False on the 4th try with the same input
+    call_your_model()
+```
+
 ## Everything in the kit
 
 | File | What it does | The story behind it |
@@ -93,6 +103,7 @@ The count lives in a file, so a restart can't reset it. Jobs nobody listed still
 | [`.claude/agents/reviewer.md`](.claude/agents/reviewer.md) | A different model checks the work | Anthropic's $9 app that didn't work |
 | [`.claude/commands/handoff.md`](.claude/commands/handoff.md) | `/handoff`: write a note, stop, start fresh | My most expensive chat ran 10,004 turns |
 | [`spend_guard.py`](spend_guard.py) | A spending limit that can't forget | My old limit reset to zero every restart |
+| [`three_strikes.py`](three_strikes.py) | Stops retrying the same input after 3 tries | My job tried an impossible task 3,365 times |
 | [`models.md`](models.md) | Which model does which job, with prices | |
 | [`templates/CLAUDE-rules.md`](templates/CLAUDE-rules.md) | Rules to paste into your CLAUDE.md | All of the above on one page |
 | [`templates/handoff.md`](templates/handoff.md) | The handoff note template | |
