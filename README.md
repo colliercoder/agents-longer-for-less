@@ -5,6 +5,11 @@ A free kit that makes your Claude Code agents cheaper tonight. Ten minutes to in
 It comes from my talk "Run your agents longer. Pay less." Every file here fixes a mistake that
 cost me real money while running Big Dog, the AI system that runs my companies.
 
+[![Run your agents longer. Pay less.](talk/og.jpg)](https://agents-longer-for-less.onrender.com)
+
+**Watch the talk:** [agents-longer-for-less.onrender.com](https://agents-longer-for-less.onrender.com)
+(tap or use the arrow keys) · [Download the slides as a PDF](https://agents-longer-for-less.onrender.com/Big-Dog-Agents-Longer-For-Less.pdf)
+
 ## Do this tonight
 
 ```bash
@@ -127,6 +132,11 @@ Anthropic research and launches (2026):
 Numbers about my own system (75%, 3,365 calls, 6 of 16 sessions, 758 handoff notes, about 280
 timers, and the money check results) come from Big Dog's logs and my own Claude Code history, not
 from Anthropic.
+
+## The talk
+
+The slides live in [`talk/`](talk/) and deploy to Render as a static site on every merge to `main`.
+Open `talk/index.html` in a browser to run them locally. Keys: arrows to move, `N` for speaker notes.
 
 ## License
 

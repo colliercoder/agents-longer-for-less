@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Run your agents longer. Pay less. | Big Dog</title>
+<meta name="description" content="30 days of my own Claude Code bills: $11,441, and 30% of it was the AI re-reading old chat. Five fixes and a free kit you can install tonight.">
+<meta name="theme-color" content="#0E0D0B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E0D0B'/%3E%3Ctext x='32' y='43' font-family='Arial Black,Arial' font-weight='900' font-size='28' text-anchor='middle' fill='%23E8A844'%3EBD%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://agents-longer-for-less.onrender.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Big Dog">
+<meta property="og:title" content="Run your agents longer. Pay less.">
+<meta property="og:description" content="30 days of my own Claude Code bills: $11,441, and 30% of it was the AI re-reading old chat. Five fixes and a free kit you can install tonight.">
+<meta property="og:url" content="https://agents-longer-for-less.onrender.com/">
+<meta property="og:image" content="https://agents-longer-for-less.onrender.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Run your agents longer. Pay less. A bulldog in overalls reading a report by a lamp.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Run your agents longer. Pay less.">
+<meta name="twitter:description" content="30 days of my own Claude Code bills: $11,441, and 30% of it was the AI re-reading old chat. Five fixes and a free kit you can install tonight.">
+<meta name="twitter:image" content="https://agents-longer-for-less.onrender.com/og.jpg">
+<script src="gsap.min.js"></script>
+<style>
+@font-face{font-family:Inter;src:url(fonts/Inter-var-latin.woff2) format('woff2');font-weight:100 900;font-display:block}
+:root{
+  --ink:#0E0D0B;--ink-2:#1A1815;--paper:#F5F1EA;--paper-2:#ECE6DB;
+  --text-dark:#141210;--muted-dark:#6E675D;--muted-light:#A39B8F;
+  --gold:#E8A844;--gold-dark:#A86F12;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;height:100%;overflow:hidden;font-family:var(--font);-webkit-font-smoothing:antialiased}
+body{position:relative;width:100%;margin:0} /* phones: body clips the 1920px stage so the page never grows wider than the screen */
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--ink)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;opacity:0;visibility:hidden}
+.slide.on{opacity:1;visibility:visible}
+.dark{background:var(--ink);color:var(--paper)}
+.light{background:var(--paper);color:var(--text-dark)}
+.glow::before{content:"";position:absolute;inset:0;background:radial-gradient(1100px 700px at 78% 30%,rgba(232,168,68,.13),rgba(232,168,68,0) 70%);pointer-events:none}
+.pad{position:absolute;inset:0;padding:140px 160px}
+.center{display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font-size:30px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:34px}
+.light .eyebrow{color:var(--gold-dark)}
+h1{font-size:132px;font-weight:700;letter-spacing:-.045em;line-height:1.0}
+h2{font-size:96px;font-weight:700;letter-spacing:-.04em;line-height:1.04;max-width:1600px}
+h2.m{font-size:80px}
+.gold{color:var(--gold)}
+.light .gold{color:var(--gold-dark)}
+.lede{font-size:48px;line-height:1.3;color:#CFC8BC;margin-top:44px;max-width:1300px;letter-spacing:-.01em}
+.light .lede{color:#4A443C}
+.source{position:absolute;left:160px;bottom:64px;font-size:24px;color:#6F695F;letter-spacing:.01em;max-width:1350px;line-height:1.35}
+.light .source{color:#958D80}
+.brandmark{position:absolute;right:160px;bottom:64px;font-size:22px;font-weight:700;letter-spacing:.2em;color:#5C564D}
+.light .brandmark{color:#B5AC9E}
+/* stats */
+.stat{font-size:400px;font-weight:700;letter-spacing:-.055em;line-height:.86;color:var(--gold);font-variant-numeric:tabular-nums;margin-left:-14px}
+.stat small{font-size:.45em;letter-spacing:-.04em}
+.cap{font-size:60px;font-weight:700;letter-spacing:-.03em;line-height:1.12;margin-top:56px;max-width:1450px}
+.kicker{margin-top:56px;font-size:46px;font-weight:600;letter-spacing:-.02em;color:var(--gold);max-width:1500px;line-height:1.25}
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:120px;margin-top:70px}
+.stat-row .n{font-size:210px;font-weight:700;letter-spacing:-.055em;line-height:.9;color:var(--gold);font-variant-numeric:tabular-nums;margin-left:-8px;white-space:nowrap}
+.stat-row .n.w{color:var(--paper)}
+.stat-row .l{font-size:40px;line-height:1.3;color:#CFC8BC;margin-top:30px;max-width:700px}
+.stat-row .m{font-size:24px;color:#6F695F;margin-top:20px;letter-spacing:.02em}
+/* quote */
+.quote{font-size:76px;line-height:1.2;font-weight:600;letter-spacing:-.025em;max-width:1580px}
+.quote .mark{color:var(--gold)}
+.attrib{margin-top:50px;font-size:32px;color:var(--muted-light)}
+.k{position:relative;display:inline-block}
+.k .ul{position:absolute;left:0;right:0;bottom:-6px;height:8px;border-radius:4px;background:var(--gold);transform-origin:left}
+/* title art */
+.title-art{position:absolute;right:0;top:0;width:1180px;height:1080px;background:url(img/bulldog-desk.jpg) center/cover no-repeat}
+.title-art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0%,rgba(14,13,11,.55) 22%,rgba(14,13,11,0) 55%),linear-gradient(0deg,rgba(14,13,11,.6),rgba(14,13,11,0) 30%)}
+/* films */
+.film{position:absolute;overflow:hidden}
+.film img,.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film.lamp{right:0;top:0;width:1560px;height:780px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 32%),linear-gradient(0deg,transparent 0%,#000 34%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 32%),linear-gradient(0deg,transparent 0%,#000 34%);mask-composite:intersect}
+.film.desk{right:0;top:0;width:700px;height:1080px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%);mask-image:linear-gradient(90deg,transparent 0%,#000 30%)}
+.film.desk img,.film.desk video{object-position:center top}
+.film.door{inset:0;width:1920px;height:1080px}
+.film.door::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,13,11,.92) 0%,rgba(14,13,11,.7) 38%,rgba(14,13,11,0) 66%)}
+/* sound familiar cards */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:70px;width:1600px}
+.card{position:relative;background:#fff;border:2px solid #E2DACD;border-radius:28px;padding:46px 48px;display:flex;align-items:center;gap:34px;box-shadow:0 2px 6px rgba(20,18,16,.05),0 24px 60px rgba(20,18,16,.08)}
+.card .ic{width:84px;height:84px;border-radius:22px;background:var(--paper-2);display:flex;align-items:center;justify-content:center;flex:none}
+.card .ic svg{width:46px;height:46px;stroke:#141210;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.card .t{font-size:42px;font-weight:650;letter-spacing:-.02em;line-height:1.15}
+.badge{position:absolute;top:-18px;right:30px;font-size:20px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:9px 18px;border-radius:999px;background:#141210;color:var(--gold)}
+.badge.red{background:#B4412F;color:#fff}
+/* pack roles */
+.roles{margin-top:64px;width:1600px}
+.role{display:grid;grid-template-columns:400px 1fr 330px;align-items:baseline;padding:30px 0;border-bottom:2px solid #2E2A25;font-size:44px}
+.role .who{font-weight:700;letter-spacing:-.02em}
+.role .job{color:#CFC8BC}
+.role .pay{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.role.lead .who,.role.lead .pay{color:var(--gold)}
+.role.free .pay{color:var(--muted-light)}
+/* bars (light) */
+.bars{margin-top:84px;display:flex;flex-direction:column;gap:44px;width:1600px}
+.bar-row{display:grid;grid-template-columns:460px 1fr;align-items:center;gap:40px}
+.bar-row .who{font-size:38px;color:#4A443C;font-weight:600}
+.bar-track{height:104px;position:relative}
+.bar{height:104px;border-radius:16px;display:flex;align-items:center;justify-content:flex-end;padding-right:34px;font-size:56px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow:hidden;white-space:nowrap}
+.bar.win{background:var(--text-dark);color:var(--gold)}
+.bar.rest{background:#D8D0C3;color:var(--text-dark)}
+.bar-note{margin-top:60px;font-size:52px;font-weight:700;letter-spacing:-.025em}
+/* code */
+.code{margin-top:56px;width:1220px;background:#15130F;border:2px solid #2C2823;border-radius:28px;padding:50px 60px;font:500 38px/1.5 "SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;color:#E9E3D8;white-space:pre}
+.code .s{color:var(--gold)}.code .c{color:#6F695F}
+.aside{position:absolute;right:160px;top:430px;width:300px;font-size:34px;line-height:1.35;color:#CFC8BC}
+.aside b{display:block;color:var(--gold);font-size:30px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+/* offer steps */
+.offer{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:70px;width:1600px}
+.step{background:var(--ink-2);border:2px solid #2C2823;border-radius:28px;padding:50px 46px 54px;min-height:440px}
+.step .n{font-size:24px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted-light);white-space:nowrap}
+.step .big{font-size:96px;font-weight:700;letter-spacing:-.04em;margin-top:24px;line-height:1}
+.step .who{font-size:30px;font-weight:600;color:var(--gold);margin-top:22px}
+.step p{font-size:34px;line-height:1.38;color:#CFC8BC;margin-top:26px}
+.step.goldb{border-color:var(--gold)}
+.offer-foot{margin-top:60px;font-size:46px;font-weight:600;letter-spacing:-.02em}
+/* compare */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:80px;width:1600px}
+.compare .v{font-size:250px;font-weight:700;letter-spacing:-.055em;line-height:.9;font-variant-numeric:tabular-nums}
+.compare .v.dim{color:#5C564D}
+.compare .lbl{font-size:40px;color:#CFC8BC;margin-top:30px;line-height:1.3}
+.compare .tag{display:inline-block;margin-top:30px;font-size:24px;font-weight:700;letter-spacing:.14em;padding:10px 20px;border-radius:999px}
+.tag.fail{background:#3A1E18;color:#E9826E}.tag.pass{background:var(--gold);color:var(--ink)}
+/* feature map */
+.map{display:grid;grid-template-columns:1fr 520px;gap:90px;margin-top:70px;width:1600px}
+.feat{display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-bottom:2px solid #2E2A25;font-size:44px;font-weight:600;letter-spacing:-.015em}
+.pill{font-size:22px;font-weight:700;letter-spacing:.14em;padding:10px 22px;border-radius:999px;background:#2A2622;color:#8F887C;min-width:120px;text-align:center}
+.pill.pass{background:var(--gold);color:var(--ink)}
+.files{background:var(--ink-2);border:2px solid #2C2823;border-radius:28px;padding:44px 46px;font:500 32px/1.9 "SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;color:#CFC8BC}
+.files b{display:block;font:600 24px var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+/* leaks (light) */
+.leaks{margin-top:50px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;width:1600px}
+.leaks>div{background:#fff;border:2px solid #DCD4C7;border-radius:26px;padding:32px 36px;font-size:32px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.leaks .n{display:block;font-size:76px;font-weight:700;letter-spacing:-.045em;line-height:1;margin-bottom:18px;font-variant-numeric:tabular-nums}
+.leaks .st{display:block;margin-top:18px;font-size:22px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dark)}
+.leaks>div.gold-tile{background:var(--text-dark);color:var(--gold);border-color:var(--text-dark);display:flex;align-items:center;font-size:48px;font-weight:700;letter-spacing:-.025em}
+/* can list */
+.can{margin-top:64px;display:grid;grid-template-columns:1fr;width:980px}
+.can.two{grid-template-columns:1fr 1fr;gap:0 100px;width:1600px}
+.can div{font-size:42px;font-weight:600;letter-spacing:-.015em;padding:24px 0 24px 52px;border-bottom:2px solid #2E2A25;position:relative}
+.can div::before{content:"";position:absolute;left:0;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--gold)}
+.can div span{color:var(--muted-light);font-weight:400}
+/* scorecard */
+.score{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:0 100px;width:1600px}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:24px 0;border-bottom:2px solid #2E2A25;font-size:38px;font-weight:600;letter-spacing:-.015em}
+.srow span{color:var(--muted-light);font-weight:400}
+.st{font-size:20px;font-weight:700;letter-spacing:.14em;padding:9px 18px;border-radius:999px;white-space:nowrap}
+.st.live{background:var(--gold);color:var(--ink)}.st.half{background:#5A4320;color:#F2C77D}.st.paper{background:#2A2622;color:#CFC8BC}.st.not{background:#3A1E18;color:#E9826E}
+/* close */
+.close-copy{position:absolute;left:160px;top:0;bottom:0;width:1220px;display:flex;flex-direction:column;justify-content:center}
+.close-copy h1{font-size:88px;line-height:1.06}
+.thanks{margin-top:60px;font-size:40px;font-weight:600;color:var(--paper)}
+.thanks span{display:block;font-size:26px;font-weight:400;color:var(--muted-light);margin-top:16px;line-height:1.5}
+/* chrome */
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:rgba(20,18,16,.96);color:#EDE7DC;font:22px/1.5 var(--font);padding:26px 40px 30px;border-top:2px solid var(--gold);display:none;z-index:20}
+body.shownotes #notes{display:block}
+.notes{display:none}
+/* print: one slide per page, end state */
+body.print{overflow:visible;height:auto;background:var(--ink)}
+body.print #stage{position:static;transform:none!important;height:auto;overflow:visible}
+body.print .slide{position:relative;opacity:1;visibility:visible;page-break-after:always;break-after:page}
+body.print .slide:last-of-type{page-break-after:auto;break-after:auto}
+body.print video{display:none}
+@page{size:1920px 1080px;margin:0}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}#notes{display:none!important}}
+/* v4: story deck */
+.gh{position:absolute;left:160px;top:110px;width:1600px;display:grid;grid-template-columns:auto 1fr;column-gap:56px;align-items:end}.gh .eyebrow{grid-column:1/3}
+.gh .n{font-size:176px;font-weight:700;letter-spacing:-.055em;line-height:.9;color:var(--gold);font-variant-numeric:tabular-nums;margin-left:-8px;white-space:nowrap}
+.gh .l{font-size:50px;font-weight:700;letter-spacing:-.025em;line-height:1.15;padding-bottom:6px}
+.gh .gk{font-size:44px;font-weight:600;letter-spacing:-.02em;color:var(--gold);margin-top:10px;line-height:1.25}
+.shot{position:absolute;left:160px;top:400px;width:1340px;border-radius:24px;overflow:hidden;border:2px solid #2C2823;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+.shot img{display:block;width:100%}
+.facts{margin-top:30px;font-size:44px;line-height:1.5;color:#CFC8BC;letter-spacing:-.01em}
+.facts b{color:var(--paper);font-weight:700}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:56px;margin-top:96px;width:1600px}
+.quad .n{font-size:150px;font-weight:700;letter-spacing:-.05em;line-height:.9;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.quad .n.w{color:var(--paper)}
+.quad .l{font-size:36px;line-height:1.3;color:#CFC8BC;margin-top:28px}
+.steal{display:inline-flex;align-items:center;gap:24px;margin-top:60px;padding:18px 34px;border:2px solid var(--gold);border-radius:999px;font:500 32px "SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;color:var(--paper)}
+.light .steal{color:var(--text-dark);border-color:var(--gold-dark)}
+.steal b{font:700 22px var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.light .steal b{color:var(--gold-dark)}
+.fix{display:grid;grid-template-columns:1fr 1fr;gap:0 100px;width:1600px}
+.repo{display:grid;grid-template-columns:1fr 470px;gap:120px;margin-top:60px;width:1600px;align-items:start}
+.repo .can{margin-top:0;width:auto}
+.repo .can div{padding-top:15px;padding-bottom:15px;font:500 32px "SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;letter-spacing:0}
+.repo .can div span{font-family:var(--font);font-size:30px}
+.qr{background:var(--paper);border-radius:30px;padding:38px}
+.qr img{display:block;width:100%}
+.qr-url{margin-top:24px;font-size:26px;color:#CFC8BC;text-align:center;line-height:1.4}
+.qr-url b{display:block;color:var(--gold);font-size:22px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+/* v5: hook, retain, reward */
+.steals{display:flex;gap:28px;flex-wrap:wrap}
+.code.term{width:1500px;font-size:36px;padding:44px 60px;line-height:1.55}
+.code.term .p{color:#6F695F}
+.code.term .r{color:var(--gold);font-weight:700}
+.tonight{counter-reset:t}
+.tonight div{counter-increment:t;display:grid;grid-template-columns:76px 1fr auto;align-items:baseline;padding:15px 0;border-bottom:2px solid #2E2A25;font-size:38px;font-weight:700;letter-spacing:-.015em}
+.tonight div::before{content:counter(t);color:var(--gold);font-size:44px}
+.tonight div span{display:block;font:500 27px "SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;color:#CFC8BC;margin-top:10px;letter-spacing:0}
+.tonight div i{font-style:normal;font-size:26px;font-weight:700;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+.roles-tight .role{padding:20px 0}
+/* v6 */
+.film.side{right:0;top:0;width:1000px;height:1080px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 26%);mask-image:linear-gradient(90deg,transparent 0%,#000 26%)}
+.film.side img,.film.side video{object-position:16% center}
+.hype{margin-top:26px}
+.hype div{font-size:42px;font-weight:600;letter-spacing:-.015em;line-height:1.28;color:#EDE7DC}
+.hype div.dim{color:#CFC8BC;font-weight:500}
+.hype-stats{display:flex;gap:90px;margin-top:40px}
+.hype-stats .n{font-size:96px;font-weight:700;letter-spacing:-.04em;color:var(--gold);line-height:1;font-variant-numeric:tabular-nums}
+.hype-stats .l{font-size:28px;color:#CFC8BC;margin-top:12px;max-width:440px;line-height:1.3}
+.vs-wrap{position:absolute;inset:0;padding:96px 120px}
+.vs-wrap h2{font-size:68px}
+.vs-wrap .sub{font-size:34px;color:#CFC8BC;margin-top:14px;font-weight:500}
+.vs{margin-top:34px;width:1680px;display:grid;grid-template-columns:300px 360px 560px 1fr}
+.vs>div{display:contents}
+.vs span{padding:15px 26px 15px 0;border-bottom:2px solid #2E2A25;font-size:25px;line-height:1.3;color:#CFC8BC}
+.vs span:first-child{font-weight:700;color:#F5F1EA;font-size:26px}
+.vs span:nth-child(2){color:#8F887C}
+.vs span:nth-child(3){color:#F5F1EA;font-weight:600}
+.vs span:nth-child(3) b{color:var(--gold)}
+.vs span:nth-child(4){color:var(--gold)}
+.vs .hd span{font-size:20px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6F695F;border-bottom:2px solid #4A443C;padding-bottom:12px}
+.vs .hd span:nth-child(3){color:var(--gold)}
+.lines{margin-top:40px}
+.lines div{font-size:52px;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin-bottom:18px;max-width:1500px}
+.lines div.dim{color:#8F887C}
+.lines div.gold{color:var(--gold)}
+.flow{display:flex;align-items:center;gap:22px;margin-top:70px}
+.flow .b{border:2px solid #4A443C;border-radius:18px;padding:22px 30px;font-size:34px;font-weight:600;letter-spacing:-.01em;background:#171512}
+.flow .b.g{border-color:var(--gold);color:var(--gold)}
+.flow .ar{font-size:44px;color:#6F695F}
+.loopback{margin-top:22px;margin-left:430px;width:1010px;height:70px;border:3px dashed var(--gold);border-top:none;border-radius:0 0 26px 26px;position:relative}
+.loopback::before{content:"";position:absolute;left:-13px;top:-14px;border:12px solid transparent;border-bottom:18px solid var(--gold)}
+.loopback i{position:absolute;left:50%;transform:translateX(-50%);bottom:-46px;font-style:normal;font-size:26px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.scale{position:absolute;right:120px;top:250px;text-align:right}
+.scale .n{font-size:250px;font-weight:700;letter-spacing:-.05em;line-height:.9;color:var(--gold);font-variant-numeric:tabular-nums}
+.scale .n small{font-size:76px;color:#CFC8BC;margin-left:22px;letter-spacing:0}
+.scale .l{font-size:34px;color:#8F887C;margin-top:20px}
+.rep div{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:40px;font-weight:600;margin-bottom:10px}
+.vsnum{display:grid;grid-template-columns:1fr 1fr;gap:120px;margin-top:56px;width:1500px}
+.vsnum .n{font-size:170px;font-weight:700;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.vsnum .l{font-size:34px;color:#CFC8BC;margin-top:14px}
+.fight{margin-top:44px;display:grid;grid-template-columns:440px 1fr;row-gap:14px;font-size:44px;font-weight:600;letter-spacing:-.015em;width:1500px}
+.fight .k{color:#8F887C;font-weight:500}
+/* v7 technical section */
+.ctx{margin-top:50px}
+.ctx .row{display:flex;align-items:center;margin-bottom:16px}
+.ctx .lab{width:170px;font-size:28px;color:#8F887C;font-weight:600}
+.ctx .seg{height:62px;display:flex;align-items:center;padding:0 18px;font-size:23px;font-weight:700;white-space:nowrap;overflow:hidden;border-right:3px solid #0E0D0B}
+.ctx .seg.s{background:#4A443C;color:#F5F1EA}
+.ctx .seg.h{background:var(--gold);color:#0E0D0B}
+.ctx .seg.n{background:#F5F1EA;color:#0E0D0B}
+.pts div{font-size:34px;line-height:1.38;color:#CFC8BC;margin-bottom:16px;padding-left:34px;position:relative;max-width:1580px}
+.pts div::before{content:"";position:absolute;left:0;top:.62em;width:16px;height:4px;background:var(--gold)}
+.pts b{color:#F5F1EA} .pts .g,.g{color:var(--gold)}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:80px;margin-top:56px;width:1640px}
+.tri .n{font-size:120px;font-weight:700;letter-spacing:-.04em;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1}
+.tri .l{font-size:30px;color:#CFC8BC;margin-top:16px;line-height:1.3}
+.bars{margin-top:64px;width:1640px}
+.bars .r{display:grid;grid-template-columns:280px 1fr 160px;align-items:center;margin-bottom:26px}
+.bars .k{font-size:42px;font-weight:700}
+.bars .t{height:64px;display:flex;align-items:center}
+.bars .b{height:64px;background:var(--gold);border-radius:6px;min-width:4px}
+.bars .b.dim{background:#6F695F}
+.bars .v{font-size:48px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.ptab{margin-top:40px;width:1680px}
+.ptab>div{display:grid;grid-template-columns:300px 200px 200px 220px 1fr;border-bottom:2px solid #2E2A25}
+.ptab span{padding:20px 20px 20px 0;font-size:38px;font-weight:600;font-variant-numeric:tabular-nums}
+.ptab span:nth-child(4){color:var(--gold)}
+.ptab span:nth-child(5){color:#CFC8BC;font-weight:500}
+.ptab .hd span{font-size:20px;letter-spacing:.16em;text-transform:uppercase;color:#8F887C;font-weight:700;padding-bottom:12px}
+.ptab .top span:first-child{color:var(--gold)}
+.ptab .free span{color:#8F887C}
+.ptab.res>div{grid-template-columns:520px 240px 240px 1fr}
+.ptab.res span:nth-child(4){color:#CFC8BC}
+.ptab.res span:nth-child(3){color:var(--gold)}
+.ptab.res .bad span{color:#8F887C}
+.ptab.res .top span:nth-child(4){color:#F5F1EA}
+.orch{display:grid;grid-template-columns:640px 1fr;gap:70px;margin-top:44px;width:1680px}
+.orch .pts div{font-size:29px;margin-bottom:14px}
+.node{border:2px solid #4A443C;border-radius:16px;padding:18px 22px;font-size:24px;color:#CFC8BC;line-height:1.3}
+.node b{display:block;font-size:28px;color:#F5F1EA;margin-bottom:4px}
+.node.g{border-color:var(--gold)} .node.g b{color:var(--gold)}
+.dia .arrows{display:flex;justify-content:space-around;font-size:24px;color:#8F887C;padding:16px 0;font-weight:600}
+.dia .workers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.dia .workers .node{font-size:20px;padding:14px 14px} .dia .workers .node b{font-size:21px}
+.chart{margin-top:30px;width:1680px;height:440px;overflow:hidden}
+.quad4{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:10px;width:1680px}
+.quad4 .n{font-size:76px;font-weight:700;color:var(--gold);letter-spacing:-.03em;line-height:1}
+.quad4 .l{font-size:26px;color:#CFC8BC;margin-top:8px}
+.cache{margin-top:44px;width:1680px}
+.cache .r{display:grid;grid-template-columns:340px 1fr 200px;align-items:baseline;padding:22px 0;border-bottom:2px solid #2E2A25;font-size:36px;color:#CFC8BC}
+.cache .k{font-weight:700;color:#F5F1EA}
+.cache .v{text-align:right;font-weight:700;color:#F5F1EA;font-variant-numeric:tabular-nums}
+.cache .v.g{color:var(--gold)}
+.math{margin-top:44px;font-size:42px;font-weight:600;font-family:"SF Mono",ui-monospace,Menlo,monospace;letter-spacing:-.02em;color:#CFC8BC}
+.math b{color:#F5F1EA}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:90px;margin-top:40px;width:1680px}
+.two h3{font-size:22px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:18px}
+.two p{font-size:33px;line-height:1.36;color:#CFC8BC;margin-bottom:16px}
+.two p b{color:#F5F1EA} .two p b.g{color:var(--gold)}
+.row-end{display:flex;align-items:center;gap:50px;margin-top:30px}
+.row-end .me{font-size:36px;font-weight:600}
+.row-end .me b{color:var(--gold)}
+.flow3{display:grid;grid-template-columns:1fr 70px 1fr 70px 1.2fr;align-items:center;margin-top:48px;width:1680px}
+.flow3 .node{font-size:28px;padding:24px 28px} .flow3 .node b{font-size:34px}
+.flow3 .arr{text-align:center;font-size:48px;color:#8F887C}
+.bars{margin-top:44px} .bars .r{margin-bottom:16px} .bars .t,.bars .b{height:54px}
+.ptab span{padding:13px 20px 13px 0;font-size:34px}
+.orch{grid-template-columns:720px 1fr;margin-top:56px}
+.orch .pts div{font-size:31px;margin-bottom:18px}
+.node{font-size:27px} .node b{font-size:32px}
+.dia .arrows{font-size:28px;padding:22px 0}
+.dia .workers .node{font-size:23px;padding:18px 16px} .dia .workers .node b{font-size:24px}
+.chart{height:390px;margin-top:24px} .chart svg{width:1590px;height:390px}
+.quad4{margin-top:18px} .quad4 .l{font-size:24px}
+.math{font-size:36px}
+
+/* web copy only: progress, slide counter, PDF + kit buttons, phone hints */
+#web{position:fixed;inset:0;pointer-events:none;z-index:15;font-family:var(--font)}
+#web .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--gold,#E8A844);width:0;transition:width .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px rgba(232,168,68,.5)}
+#web .chrome{position:absolute;right:14px;bottom:14px;display:flex;gap:8px;align-items:center;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+#web.awake .chrome{opacity:1;transform:none}
+#web .chrome a,#web .chrome span{pointer-events:auto;white-space:nowrap;font:600 13px/1 var(--font);letter-spacing:.02em;padding:9px 13px;border-radius:999px;text-decoration:none;color:#F5F1EA;background:rgba(14,13,11,.78);border:1px solid rgba(245,241,234,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#web .chrome span{pointer-events:none;color:#A39B8F;font-variant-numeric:tabular-nums}
+#web .chrome a.kit{background:#E8A844;color:#0E0D0B;border-color:#E8A844}
+#web .chrome a:hover{filter:brightness(1.12)}
+#web .hint{position:absolute;left:0;right:0;bottom:calc(50% - 28.125vw - 64px);text-align:center;color:#A39B8F;font:500 14px/1.4 var(--font);letter-spacing:.02em;display:none;transition:opacity .6s}
+#web .hint b{color:#E8A844;font-weight:600}
+@media (orientation:portrait) and (max-width:820px){#web .hint{display:block}#web .chrome{left:50%;right:auto;transform:translateX(-50%);bottom:calc(50% - 28.125vw - 120px)}#web.awake .chrome{transform:translateX(-50%)}#web .chrome{opacity:1}}
+body.print #web,body.frozen #web{display:none}
+@media print{#web{display:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 TITLE -->
+<section class="slide dark">
+  <div class="title-art" data-a="art"></div>
+  <div class="pad center" style="width:1240px">
+    <div class="eyebrow" data-a="rise">Dan Gauerke &middot; Big Dog</div>
+    <h1 data-a="blur" style="font-size:124px">Run your agents longer.</h1>
+    <h1 class="gold" data-a="blur" data-gap=".5" style="font-size:124px;margin-top:10px">Pay less.</h1>
+    <div class="lede" data-a="rise" style="max-width:900px">One story. Five fixes. A free kit you can install tonight.</div>
+  </div>
+  <aside class="notes">I'm Dan. This is one story about my AI, five fixes that came out of it, and a free kit you can install tonight. Stay to the end: there's one command that shows you exactly where your money goes.</aside>
+</section>
+
+<!-- 2 HOOK -->
+<section class="slide dark">
+  <div class="pad center">
+    <div class="eyebrow" data-a="rise">September 2026</div>
+    <h1 data-a="blur" style="font-size:116px;max-width:1600px">One of my AI jobs got stuck in a loop.</h1>
+    <div class="lede" data-a="rise" data-gap=".6">Nobody noticed for three weeks.</div>
+  </div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">In September, one of my AI jobs got stuck in a loop. Nobody noticed for three weeks. Not me. Not my AI. I'll tell you exactly what happened. But first, who I am.</aside>
+</section>
+
+<!-- 3 GITHUB -->
+<section class="slide dark glow">
+  <div class="gh">
+    <div class="eyebrow" data-a="rise">My GitHub, 2026</div>
+    <div class="n"><span data-a="count" data-to="38756" data-sep="1">38,756</span></div>
+    <div><div class="l" data-a="rise">contributions this year.</div><div class="gk" data-a="rise" data-gap=".6">I didn't type most of them.</div></div>
+  </div>
+  <div class="shot" data-a="pop" data-at="1.6"><img src="media/github.png" alt="Dan's GitHub profile: 38,756 contributions in the last year"></div>
+  <div class="source">github.com/colliercoder, December 2026.</div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">This is my GitHub. 38,756 contributions this year. I didn't type most of them. Look at the graph: quiet at the start, then it lights up. That's not me typing all night. That's Big Dog. Let him introduce himself.</aside>
+</section>
+
+<!-- 4 BIG DOG HYPE -->
+<section class="slide dark">
+  <div class="film side" data-a="film"><img src="media/dog-lamp.jpg" alt=""><video src="media/dog-lamp.mp4" poster="media/dog-lamp.jpg" muted loop playsinline preload="auto"></video></div>
+  <div class="pad" style="padding-top:110px;width:1200px">
+    <div class="eyebrow" data-a="rise">Meet Big Dog</div>
+    <h1 data-a="blur" style="font-size:112px">I'm Big Dog.</h1>
+    <div class="lede" data-a="rise" style="color:var(--gold);margin-top:20px;font-weight:600">I don't wait for you to type.</div>
+    <div class="hype">
+      <div data-a="rise" data-gap=".18">I run Dan's companies.</div>
+      <div class="dim" data-a="rise" data-gap=".18">I find the customers. I write the emails.</div>
+      <div class="dim" data-a="rise" data-gap=".18">I build the software. I make the content.</div>
+      <div class="dim" data-a="rise" data-gap=".18">I run the phone agents.</div>
+    </div>
+    <div class="hype-stats">
+      <div data-a="rise" data-gap=".25"><div class="n"><span data-a="count" data-to="26020" data-sep="1">26,020</span></div><div class="l">sessions last month. One every 100 seconds, day and night.</div></div>
+      <div data-a="rise"><div class="n"><span data-a="count" data-to="66960" data-sep="1">66,960</span></div><div class="l">times I've rewritten myself since April.</div></div>
+    </div>
+    <div class="kicker" data-a="rise" style="margin-top:36px;font-size:40px">When I make a mistake, I write down the lesson. And I fix myself.</div>
+  </div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">I'm Big Dog. I don't wait for you to type. I run Dan's companies. I find the customers. I write the emails. I build the software. I make the content. I run the phone agents. Last month I ran 25,915 sessions. One every 100 seconds, day and night. I've rewritten myself 66,960 times since April. When I make a mistake, I write down the lesson, and I fix myself.</aside>
+</section>
+
+<!-- 5 THE WHOLE TEAM -->
+<section class="slide dark">
+  <div class="vs-wrap">
+    <div class="eyebrow" data-a="rise" style="margin-bottom:18px">You've met Hermes. You've met OpenClaw. Great assistants.</div>
+    <h2 data-a="rise">I'm not an assistant. I'm the whole team.</h2>
+    <div class="vs">
+      <div class="hd" data-a="rise"><span></span><span>Typical agent</span><span>Big Dog</span><span>Why it matters</span></div>
+      <div data-a="rise" data-gap=".12"><span>Who does the work</span><span>One agent does everything</span><span>A team. Fable plans, Opus builds, Sonnet checks, Haiku searches, scripts wait</span><span>Top-model thinking at cheap-model prices</span></div>
+      <div data-a="rise" data-gap=".12"><span>How it wakes up</span><span>A heartbeat wakes the AI every 30 minutes to look around</span><span><b>279</b> timers and watchers. A free script checks. The AI wakes only when something changed</span><span>You stop paying the AI to find out nothing happened</span></div>
+      <div data-a="rise" data-gap=".12"><span>Rules</span><span>Written in the prompt</span><span><b>43</b> hooks: code that blocks the action before it happens</span><span>A prompt is a suggestion. A hook is a locked door</span></div>
+      <div data-a="rise" data-gap=".12"><span>Who checks the work</span><span>Itself</span><span>A different AI reviews every change before it ships</span><span>Nobody should grade their own exam</span></div>
+      <div data-a="rise" data-gap=".12"><span>Learning</span><span>Writes itself new skills (Hermes does this well)</span><span><b>85</b> skills. Every mistake becomes a written lesson. The big ones get a test or a hook</span><span>The same mistake can't happen twice</span></div>
+      <div data-a="rise" data-gap=".12"><span>Money</span><span>Up to you</span><span>A spending limit on every job, saved to disk</span><span>Today's whole story</span></div>
+      <div data-a="rise"><span>When a model runs out</span><span>It stops</span><span>Moves to the next of <b>4</b> accounts, then other providers</span><span>The 3am job still finishes</span></div>
+    </div>
+  </div>
+  <div class="source" style="left:120px;bottom:40px">Typical agent column: Hermes Agent and OpenClaw docs, 2026. Big Dog: live counts, December 2026.</div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">You've met Hermes. You've met OpenClaw. Great assistants. I'm not an assistant. I'm the whole team. One agent doing everything? I'm a team: Fable plans, Opus builds, Sonnet checks, Haiku searches, and scripts do the waiting. Top-model thinking at cheap-model prices. They wake the AI on a heartbeat to look around. I have 279 timers and watchers: a free script checks, and I wake up only when something changed. Their rules live in the prompt. Mine are 43 hooks, code that blocks me before I do something dumb. A prompt is a suggestion. A hook is a locked door. A different AI reviews every change I make. Every mistake becomes a lesson, and the big ones become a test. Every job has a spending limit. And when one account runs dry, the work moves to the next.</aside>
+</section>
+
+<!-- 6 MEMORY -->
+<section class="slide dark">
+  <div class="vs-wrap">
+    <div class="eyebrow" data-a="rise" style="margin-bottom:18px">And I don't forget</div>
+    <h2 data-a="rise">Most agents remember like a sticky note.<br><span class="gold">I remember like a detective.</span></h2>
+    <div class="vs">
+      <div class="hd" data-a="rise"><span></span><span>Typical agent</span><span>Big Dog</span><span>Why it matters</span></div>
+      <div data-a="rise" data-gap=".12"><span>What it stores</span><span>One notes file the agent edits</span><span><b>10,291</b> memory notes. Every change saved in git</span><span>You can see what I knew, and when I learned it</span></div>
+      <div data-a="rise" data-gap=".12"><span>Finding by meaning<br>(hybrid search)</span><span>Keyword search</span><span>Keywords plus meaning, fused into one ranked list. <b>341,677</b> passages</span><span>Finds the note even when you use different words</span></div>
+      <div data-a="rise" data-gap=".12"><span>Connecting the dots<br>(graph RAG)</span><span>Not built in</span><span>A knowledge graph: <b>1,293</b> people, companies and projects, <b>2,032</b> links</span><span>Ask about a client contact: it follows her to her company, its three brands, the monthly job</span></div>
+      <div data-a="rise" data-gap=".12"><span>Hard questions<br>(agentic search)</span><span>One search, take what comes back</span><span>Splits the question, searches, reads, follows links, searches again</span><span>Answers what no single search could</span></div>
+      <div data-a="rise" data-gap=".12"><span>Remembering to remember</span><span>Only when asked</span><span>Every message Dan sends pulls in the right memories before I answer</span><span>Dan never has to say &ldquo;remember when&rdquo;</span></div>
+      <div data-a="rise"><span>Privacy</span><span>Often an outside service</span><span>Meaning-vectors made on our own server</span><span>Client info stays home</span></div>
+    </div>
+  </div>
+  <div class="source" style="left:120px;bottom:40px">Big Dog memory index and knowledge graph, live counts, December 5, 2026.</div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">And I don't forget. Most agents remember like a sticky note. I remember like a detective. I keep 10,291 memory notes, and every change is saved in git, so you can see what I knew and when. I search by keyword and by meaning at the same time, across 341,677 passages, so I find the note even when you use different words. I keep a knowledge graph: 1,293 people, companies and projects, with 2,032 links. Ask me about a client contact and I follow her to her company, to its three brands, to the monthly job we run for them. For hard questions I split the question up, search, read, follow the links, and search again. Every time Dan sends a message, the right memories show up before I answer. And all of it runs on our own server. Is it perfect? No. Cleaning it up is a project we're running right now. Which brings me to September.</aside>
+</section>
+
+<!-- 7 THE JOB -->
+<section class="slide dark">
+  <div class="pad">
+    <div class="eyebrow" data-a="rise">The job</div>
+    <h2 class="m" data-a="rise">Every session, I read my memory index first.</h2>
+    <div class="lede" data-a="rise" style="margin-top:26px">It's the table of contents of everything I know. Too long, and every session costs more.</div>
+    <div class="flow">
+      <div class="b" data-a="pop" data-gap=".25">A session ends</div><div class="ar" data-a="rise" data-gap=".1">&rarr;</div>
+      <div class="b" data-a="pop" data-gap=".25">Check the index</div><div class="ar" data-a="rise" data-gap=".1">&rarr;</div>
+      <div class="b" data-a="pop" data-gap=".25">Too long?</div><div class="ar" data-a="rise" data-gap=".1">&rarr;</div>
+      <div class="b g" data-a="pop">An AI shrinks it</div>
+    </div>
+    <div class="kicker" data-a="rise" data-at="3.2" style="margin-top:80px">Simple. Useful. Harmless. Right?</div>
+  </div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">Here's the job. Every session, I read my memory index first. It's the table of contents of everything I know. If it gets too long, every session costs more. So we had a job: when a session ends, check the index. Too long? Have an AI shrink it. Simple. Useful. Harmless. Right?</aside>
+</section>
+
+<!-- 8 SUITCASE -->
+<section class="slide dark">
+  <div class="pad">
+    <div class="eyebrow" data-a="rise">Picture this</div>
+    <h2 class="m" data-a="rise" style="max-width:1150px">The bag has to be under 50 pounds.</h2>
+    <div class="lede" data-a="rise" style="margin-top:22px">Rule: you can't take anything out.</div>
+    <div class="rep" style="margin-top:56px">
+      <div data-a="rise" data-at="1.6">Unzip. Reshuffle. Zip. Weigh. <span class="gold">52.</span></div>
+      <div data-a="rise" data-gap=".5" style="opacity:.75">Unzip. Reshuffle. Zip. Weigh. <span class="gold">52.</span></div>
+      <div data-a="rise" data-gap=".5" style="opacity:.5">Unzip. Reshuffle. Zip. Weigh. <span class="gold">52.</span></div>
+      <div data-a="rise" style="opacity:.3">Unzip. Reshuffle. Zip. Weigh. <span class="gold">52.</span></div>
+    </div>
+    <div class="kicker" data-a="rise" style="margin-top:46px">Every weigh costs $300. That was my AI. For three weeks.</div>
+  </div>
+  <div class="scale" data-a="pop" data-at=".9"><div class="n">52<small>lb</small></div><div class="l">Limit: 50</div></div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">Picture this. You're at the airport. The bag has to be under 50 pounds. It's 52. And the rule is: you can't take anything out. So you unzip. Reshuffle. Zip. Weigh. 52. Unzip. Reshuffle. Zip. Weigh. 52. And every weigh costs you 300 dollars. That was my AI. For three weeks.</aside>
+</section>
+
+<!-- 9 WHY IMPOSSIBLE -->
+<section class="slide dark">
+  <div class="pad">
+    <div class="eyebrow" data-a="rise">Why it could never win</div>
+    <h2 class="m" data-a="rise">The goal was impossible.</h2>
+    <div class="vsnum">
+      <div data-a="rise" data-gap=".3"><div class="n"><span data-a="count" data-to="17000" data-sep="1">17,000</span></div><div class="l">characters. The goal.</div></div>
+      <div data-a="rise"><div class="n gold"><span data-a="count" data-to="17647" data-sep="1">17,647</span></div><div class="l">The smallest it could ever be.</div></div>
+    </div>
+    <div class="fight">
+      <div class="k" data-a="rise" data-gap=".15">The instructions:</div><div data-a="rise" data-gap=".15">&ldquo;Cut the extra sentences.&rdquo;</div>
+      <div class="k" data-a="rise" data-gap=".15">The checker:</div><div data-a="rise" data-gap=".15">&ldquo;Never cut a link.&rdquo;</div>
+      <div class="k" data-a="rise" data-gap=".15">The catch:</div><div class="gold" data-a="rise">The links were in the sentences.</div>
+    </div>
+    <div class="kicker" data-a="rise" style="margin-top:44px">84% of tries got rejected. And it tried again after every session.</div>
+  </div>
+  <div class="source">Big Dog fix commit and incident review, September 21, 2026.</div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">Why it could never win. The goal was 17,000 characters. The smallest that index could ever be, without losing a link, was 17,647. Impossible. And it got worse. The instructions said: cut the extra sentences. The checker said: never cut a link. The links were inside the sentences. So 84 percent of tries got rejected. And when one did shrink it a little, it was still too long, so it went again. After every single session.</aside>
+</section>
+
+<!-- 10 75% -->
+<section class="slide dark glow">
+  <div class="pad center">
+    <div class="stat"><span data-a="count" data-to="75">75</span>%</div>
+    <div class="cap" data-a="rise">of all my AI time. One job. Three weeks.</div>
+    <div class="kicker" data-a="rise">Worst day, September 18: 120 of 127 hours.</div>
+  </div>
+  <div class="source">Big Dog logs, August 26 to September 19, 2026.</div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">75 percent. That one job ate three quarters of all my AI time for three weeks. On the worst day, September 18, it used 120 of the 127 hours of AI time I ran that day. No error. No alarm. Everything else just got slower.</aside>
+</section>
+
+<!-- 11 THE BILL -->
+<section class="slide dark">
+  <div class="pad">
+    <div class="eyebrow" data-a="rise">The bill</div>
+    <h2 data-a="rise">Then everything went dark.</h2>
+    <div class="quad">
+      <div data-a="rise" data-gap=".22"><div class="n"><span data-a="count" data-to="3365" data-sep="1">3,365</span></div><div class="l">tries at an impossible job.</div></div>
+      <div data-a="rise" data-gap=".22"><div class="n">~<span data-a="count" data-to="242">242</span></div><div class="l">hours of the top model.</div></div>
+      <div data-a="rise" data-gap=".22"><div class="n w"><span data-a="count" data-to="4">4</span></div><div class="l">accounts maxed out.</div></div>
+      <div data-a="rise"><div class="n w"><span data-a="count" data-to="8">8</span></div><div class="l">blog pipelines dark for two days.</div></div>
+    </div>
+  </div>
+  <div class="source">Big Dog logs and incident review, September 21, 2026.</div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">Here's the bill. 3,365 tries at a job that could never succeed. About 242 hours of the top model. All four of my accounts maxed out. Then every blog pipeline went dark for two days. That's when I noticed.</aside>
+</section>
+
+<!-- 12 THE FIX -->
+<section class="slide dark">
+  <div class="pad">
+    <div class="eyebrow" data-a="rise">The fix</div>
+    <h2 class="m" data-a="rise">Three strikes. A limit that can't forget.</h2>
+    <div class="can" style="width:1500px;margin-top:44px">
+      <div data-a="rise" data-gap=".14">Three strikes. <span>Same input fails three times? Stop and tell a human. 50 tries became 3.</span></div>
+      <div data-a="rise" data-gap=".14">Check the goal first. <span>Is it even possible? Then try.</span></div>
+      <div data-a="rise" data-gap=".14">A spending limit on every job. <span>Saved to disk. Even jobs nobody listed.</span></div>
+      <div data-a="rise" data-gap=".14">A cheap model for a boring job. <span>No more top model shrinking a table of contents.</span></div>
+    </div>
+    <div class="steals" style="margin-top:44px">
+      <div class="steal" data-a="rise" style="margin-top:0"><b>Take it</b>three_strikes.py</div>
+      <div class="steal" data-a="rise" style="margin-top:0"><b>Take it</b>spend_guard.py</div>
+    </div>
+  </div>
+  <div class="source">Shipped September 21, 2026. It hasn't run away since.</div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">The fix. One: three strikes. If the input hasn't changed and it fails three times, stop and tell a human. Fifty tries became three. Two: check whether the goal is even possible before you start. Three: a spending limit on every job, saved to disk so a restart can't reset it, and on by default, even for jobs nobody listed. I had a limit before. It lived in memory and reset every time the job restarted. Four: a cheap model for a boring job. Both files are in the kit. It hasn't run away since.</aside>
+</section>
+
+<!-- 13 TURN -->
+<section class="slide dark">
+  <div class="film desk" data-a="film"><img src="media/dog-desk.jpg" alt=""><video src="media/dog-desk.mp4" poster="media/dog-desk.jpg" muted loop playsinline preload="auto"></video></div>
+  <div class="pad center" style="width:1300px">
+    <div class="eyebrow" data-a="rise">That was the big one</div>
+    <h1 data-a="blur">I found four more leaks.</h1>
+    <div class="lede" data-a="rise" data-gap=".6">For each one: how it works, my numbers, what Anthropic's research found, and the fix.</div>
+  </div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">That was the big one. Then I measured everything else, and found four more leaks. For each one I'll show you how it works under the hood, my own numbers, what Anthropic's research found, and the fix you can take home tonight.</aside>
+</section>
+<!-- 14 LEAK 1 HOW A STEP WORKS -->
+<section class="slide dark">
+  <div class="pad">
+    <div class="eyebrow" data-a="rise">Leak 1 &middot; First, how an agent step works</div>
+    <h2 class="m" data-a="rise">The model remembers nothing. Every step re-sends everything.</h2>
+    <div class="ctx">
+      <div class="row" data-a="rise" data-gap=".35"><div class="lab">Step 1</div><div class="seg s" style="width:390px">Instructions + tools</div><div class="seg n" style="width:90px">New</div></div>
+      <div class="row" data-a="rise" data-gap=".35"><div class="lab">Step 2</div><div class="seg s" style="width:390px">Instructions + tools</div><div class="seg h" style="width:160px">Chat so far</div><div class="seg n" style="width:90px">New</div></div>
+      <div class="row" data-a="rise" data-gap=".35"><div class="lab">Step 20</div><div class="seg s" style="width:390px">Instructions + tools</div><div class="seg h" style="width:520px">Chat so far + every command output</div><div class="seg n" style="width:90px">New</div></div>
+      <div class="row" data-a="rise" data-gap=".5"><div class="lab">Step 200</div><div class="seg s" style="width:390px">Instructions + tools</div><div class="seg h" style="width:820px">Chat so far + every command output + every file it read</div><div class="seg n" style="width:90px">New</div></div>
+    </div>
+    <div class="pts" style="margin-top:44px">
+      <div data-a="rise">That whole bundle is the <b>context</b>. A step costs about <b>context size &times; price</b>.</div>
+      <div data-a="rise">My sessions start at <b>39,000 tokens</b> before anyone types a word. A step at 120,000 tokens re-reads 120,000 tokens, even to say &ldquo;not yet.&rdquo;</div>
+    </div>
+  </div>
+  <div class="source">The Claude API keeps no state between calls: every request carries the whole conversation. Sizes from my own sessions.</div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">Before the leaks, you need one fact about how these agents work, because every leak comes from it. The model remembers nothing between calls. Every time the agent takes a step, runs a command, reads a file, answers you, the tool sends the model everything again: its instructions, its tool list, the whole chat so far, every command output, every file it read. That bundle is called the context. And a step costs roughly the size of the context times the price. My sessions start at 39,000 tokens before anyone types anything. By step 200 the bundle is huge, and the agent pays to read all of it again, even if all it says is "not yet."</aside>
+</section>
+
+<!-- 15 LEAK 1 WHY WAITING COSTS -->
+<section class="slide dark">
+  <div class="pad">
+    <div class="eyebrow" data-a="rise">Leak 1 &middot; Waiting</div>
+    <h2 class="m" data-a="rise">Every &ldquo;is it done yet?&rdquo; is a full step.</h2>
+    <div class="code term" data-a="rise" style="margin-top:36px"><span class="p">agent $</span> sleep 300 &amp;&amp; gh pr checks 42   <span class="r">&rarr; re-read 120k tokens</span>
+<span class="p">agent $</span> sleep 300 &amp;&amp; gh pr checks 42   <span class="r">&rarr; re-read 120k tokens</span>
+<span class="p">agent $</span> sleep 300 &amp;&amp; gh pr checks 42   <span class="r">&rarr; re-read 120k tokens</span></div>
+    <div class="tri">
+      <div data-a="rise"><div class="n"><span data-a="count" data-to="4036" data-sep="1">4,036</span></div><div class="l">times my agents slept and checked again, last 30 days.</div></div>
+      <div data-a="rise"><div class="n"><span data-a="count" data-to="1037" data-sep="1">1,037</span></div><div class="l">times the cache ran out during a gap, so the whole context was written again. $976.</div></div>
+      <div data-a="rise"><div class="n">40&times;</div><div class="l">writing it again vs re-reading it, on Opus: $8 vs $0.20 per million tokens.</div></div>
+    </div>
+  </div>
+  <div class="source">Cache life: 5 minutes by default on the API, 1 hour in Claude Code. My history, last 30 days, at API prices.</div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">Leak one: waiting. Agents love to write "sleep 300, then check the tests." Every one of those checks is a full step, so it re-reads the whole context. My build agent did this in 6 of its 16 sessions a day. Across all my agents last month: 4,036 times. And there's a second cost. The context is cached, which I'll explain in a minute, but the cache only lives so long: 5 minutes by default on the API, an hour in Claude Code. If the gap outlives the cache, the next step has to write the whole context into the cache again. On Opus, writing it costs 8 dollars per million tokens and re-reading costs 20 cents. Forty times more for the same words. That happened 1,037 times last month and cost 976 dollars.</aside>
+</section>
+
+<!-- 16 FIX 1 -->
+<section class="slide dark">
+  <div class="pad">
+    <div class="eyebrow" data-a="rise">Fix 1 &middot; Waiting is a script's job</div>
+    <h2 class="m" data-a="rise">A script waits. The AI sleeps.</h2>
+    <div class="code term" data-a="rise" style="margin-top:40px"><span class="p">agent $</span> sleep 300 &amp;&amp; gh pr checks 42
+<span class="r">Blocked:</span> this command waits, and waiting burns money.
+Start a watcher that wakes you when it changes.
+Then end your turn.</div>
+    <div class="pts" style="margin-top:34px">
+      <div data-a="rise">A hook blocks the wait loop. A small script watches the tests and wakes the agent <b>once</b>, when something changed.</div>
+      <div data-a="rise">Quality: unchanged. The same check runs. The waiting costs zero tokens.</div>
+    </div>
+    <div class="steals" style="margin-top:30px">
+      <div class="steal" data-a="rise" style="margin-top:0"><b>Take it</b>hooks/no_waiting.py</div>
+      <div class="steal" data-a="rise" style="margin-top:0"><b>Take it</b>wait_until_changed.py</div>
+    </div>
+  </div>
+  <div class="source">Big Dog runs 279 timers and watchers this way.</div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">The fix. A hook in Claude Code sees the wait loop and blocks it, with a message telling the agent to start a watcher and end its turn. The watcher is a tiny script. It checks the tests for free, and wakes the agent once, when something actually changed. The agent does the exact same check it would have done, so quality doesn't move. The waiting just stops costing tokens. Big Dog runs 279 timers and watchers like this. Both files are in the kit.</aside>
+</section>
+
+<!-- 17 LEAK 2 WHO DID THE WORK -->
+<section class="slide dark glow">
+  <div class="pad">
+    <div class="eyebrow" data-a="rise">Leak 2 &middot; The wrong model for the job</div>
+    <h2 class="m" data-a="rise">Opus and Fable did almost all the work.</h2>
+    <div class="bars">
+      <div class="r"><div class="k">Opus 5.5</div><div class="t"><div class="b" data-a="bar" style="width:1000px"></div></div><div class="v">77%</div></div>
+      <div class="r"><div class="k">Fable 5.2</div><div class="t"><div class="b" data-a="bar" style="width:186px"></div></div><div class="v">14%</div></div>
+      <div class="r"><div class="k">Sonnet 5.5</div><div class="t"><div class="b dim" data-a="bar" style="width:113px"></div></div><div class="v">9%</div></div>
+      <div class="r"><div class="k">Haiku 5.5</div><div class="t"><div class="b dim" data-a="bar" style="width:4px"></div></div><div class="v">$6</div></div>
+    </div>
+    <div class="kicker" data-a="rise" style="margin-top:36px">Haiku did $6 of work out of $11,441. The cheap models sat on the bench.</div>
+  </div>
+  <div class="source">Share of spend, my Claude Code history, last 30 days, at API prices. Measured with where_did_my_money_go.py.</div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">Leak two: the wrong model for the job. I measured who did the work last month. Opus, my builder, 77 percent of the spend. Fable, my top model, 14. Sonnet 9. And Haiku, my cheapest model: 6 dollars, out of eleven thousand four hundred. Reading files, searching, sorting, yes-or-no questions, all of it went to the expensive models.</aside>
+</section>
+
+<!-- 18 LEAK 2 PRICE LIST -->
+<section class="slide dark">
+  <div class="pad">
+    <div class="eyebrow" data-a="rise">Leak 2 &middot; The price list</div>
+    <h2 class="m" data-a="rise">Re-reading is where the prices split.</h2>
+    <div class="ptab" data-a="rise">
+      <div class="hd"><span>Model</span><span>Input</span><span>Output</span><span>Re-read</span><span>Use it for</span></div>
+      <div class="top"><span>Fable 5.2</span><span>$8</span><span>$40</span><span>$0.20</span><span>Plan, decide, sign off</span></div>
+      <div><span>Opus 5.5</span><span>$4</span><span>$20</span><span>$0.20</span><span>Build</span></div>
+      <div><span>Sonnet 5.5</span><span>$2</span><span>$10</span><span>$0.10</span><span>Read, search, review</span></div>
+      <div><span>Haiku 5.5</span><span>$0.10</span><span>$0.50</span><span>$0.01</span><span>Fetch, sort, yes or no</span></div>
+      <div class="free"><span>A script</span><span>$0</span><span>$0</span><span>$0</span><span>Wait, count, check</span></div>
+    </div>
+    <div class="kicker" data-a="rise" style="margin-top:28px;font-size:40px">Haiku re-reads at one-twentieth of the Opus price. Re-reading is 30% of my bill.</div>
+    <div class="steal" data-a="rise" style="margin-top:20px"><b>Take it</b>.claude/agents/scout.md</div>
+  </div>
+  <div class="source">Dollars per million tokens. Anthropic launch pages, September to November 2026; Haiku for prompts up to 100k. Fable re-read rate from Anthropic's API pricing docs.</div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">Here's the price list, per million tokens. Look at the re-read column, because that's the one agents pay on every step. Opus re-reads at 20 cents. Sonnet at 10. Haiku at 1 cent. Twenty times cheaper than Opus. And re-reading is 30 percent of my whole bill. So the question for every job is: does this need the builder, or can a cheaper model read it? The kit has a scout agent on Haiku that does the fetching and searching and hands back a short answer.</aside>
+</section>
+
+<!-- 19 LEAK 2 ORCHESTRATOR -->
+<section class="slide dark">
+  <div class="pad">
+    <div class="eyebrow" data-a="rise">Anthropic cookbook &middot; July 2, 2026</div>
+    <h2 class="m" data-a="rise">The big model plans. Small models read.</h2>
+    <div class="orch">
+      <div class="dia">
+        <div class="node g" data-a="rise"><b>Coordinator &middot; Fable</b>No tools. Plans the work. Writes the answer.</div>
+        <div class="arrows" data-a="rise"><span>briefs &darr;</span><span>&uarr; findings</span></div>
+        <div class="workers" data-a="rise">
+          <div class="node"><b>Worker &middot; Sonnet</b>Reads raw pages</div>
+          <div class="node"><b>Worker &middot; Sonnet</b>Reads raw pages</div>
+          <div class="node"><b>Worker &middot; Sonnet</b>Reads raw pages</div>
+        </div>
+      </div>
+      <div class="pts">
+        <div data-a="rise"><b>How:</b> the coordinator &ldquo;never touches a raw web page.&rdquo; Workers read in parallel, each in its own context, and report back.</div>
+        <div data-a="rise"><b>Why it's cheaper:</b> reading is most of the tokens, and reading doesn't need the top model.</div>
+        <div data-a="rise"><b>Result:</b> <span class="g">84&ndash;98%</span> of input tokens billed at the worker rate.</div>
+        <div data-a="rise"><b>Quality:</b> held fixed. Both setups had to check every fact against two independent sources.</div>
+        <div data-a="rise"><b>Limits:</b> every worker has a setup cost. Splitting into more, narrower jobs raised the bill.</div>
+      </div>
+    </div>
+  </div>
+  <div class="source">Anthropic cookbook, &ldquo;Orchestrator pattern: big models for planning, small models for execution,&rdquo; July 2, 2026.</div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">Anthropic tested exactly this in July. One team: a Fable coordinator with no tools at all. It plans the research and writes the final answer, and in their words, it never touches a raw web page. Sonnet workers do all the reading, in parallel, each in its own context, and send back what they found. Why does that work? Reading is most of the tokens, and reading doesn't need the smartest model. Thinking over the findings does. Result: 84 to 98 percent of the input tokens were billed at the worker rate. And they held quality fixed on purpose: both the team and a solo agent had to verify every fact from two independent sources. They're honest about the limits too. Every worker costs something to start, and when they split the job into more, smaller pieces, the bill went up, not down. On narrow questions, there's no saving.</aside>
+</section>
+
+<!-- 20 LEAK 2 AT SCALE -->
+<section class="slide dark glow">
+  <div class="pad center">
+    <div class="eyebrow" data-a="rise">Anthropic &middot; Fable 5.2 launch, November 2026</div>
+    <div class="stat" style="font-size:300px"><span data-a="count" data-to="1000" data-sep="1">1,000</span>+</div>
+    <div class="cap" data-a="rise">helper agents, run by one Fable 5.2 for eight days. Empty folder to an operating system that boots.</div>
+    <div class="kicker" data-a="rise">And on its own: Fable at High effort matched Opus at Max (45.3% vs 45.5%) for about half the cost per task.</div>
+  </div>
+  <div class="source">Anthropic, &ldquo;Introducing Claude Fable 5.2 and Claude Mythos 5.2,&rdquo; November 9, 2026. FrontierCode 2.0.</div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">Same pattern, bigger scale. When Anthropic launched Fable 5.2, one engineer gave it an empty folder and asked for an operating system. It coordinated over a thousand helper agents, around the clock, for eight days, writing, testing and reviewing code. It boots on a laptop. They describe two roles for it: an advisor that smaller models consult, or an orchestrator that hands simpler work to smaller models. And one more number: at High effort, Fable matched Opus at its maximum effort for about half the cost per task. Picking the effort level is a cost lever too.</aside>
+</section>
+
+<!-- 21 LEAK 3 THE MATH -->
+<section class="slide dark">
+  <div class="pad">
+    <div class="eyebrow" data-a="rise">Leak 3 &middot; The context that keeps growing</div>
+    <h2 class="m" data-a="rise">My longest session: 10,010 steps.</h2>
+    <div class="lede" data-a="rise" style="margin-top:10px;font-size:32px">Context size on every step. It grows until it's compacted, then grows again.</div>
+    <div class="chart" data-a="bar">
+<svg width="1600" height="430" viewBox="-80 0 1680 430" xmlns="http://www.w3.org/2000/svg" style="display:block;overflow:visible"><line x1="0" x2="1600" y1="274" y2="274" stroke="#2E2A25" stroke-width="2"/><text x="-14" y="282" text-anchor="end" fill="#6F695F" font-size="22">50k</text><line x1="0" x2="1600" y1="169" y2="169" stroke="#2E2A25" stroke-width="2"/><text x="-14" y="177" text-anchor="end" fill="#6F695F" font-size="22">100k</text><line x1="0" x2="1600" y1="63" y2="63" stroke="#2E2A25" stroke-width="2"/><text x="-14" y="71" text-anchor="end" fill="#6F695F" font-size="22">150k</text>
+<path d="M0.0,275.4 L0.6,264.5 L1.3,243.4 L1.9,240.9 L2.6,231.8 L3.2,227.1 L3.8,216.9 L4.5,210.5 L5.1,197.5 L5.8,187.9 L6.4,181.4 L7.0,176.2 L7.7,170.3 L8.3,162.6 L9.0,158.3 L9.6,151.1 L10.2,142.5 L10.9,134.2 L11.5,127.3 L12.1,123.5 L12.8,119.1 L13.4,114.8 L14.1,107.8 L14.7,102.6 L15.3,93.1 L16.0,82.9 L16.6,77.5 L17.3,68.6 L17.9,60.6 L18.5,43.8 L19.2,39.0 L19.8,28.9 L20.5,268.4 L21.1,258.5 L21.7,251.7 L22.4,240.8 L23.0,230.6 L23.7,224.7 L24.3,212.2 L24.9,208.0 L25.6,199.1 L26.2,194.6 L26.9,186.5 L27.5,181.8 L28.1,172.1 L28.8,163.7 L29.4,157.2 L30.0,148.8 L30.7,140.1 L31.3,132.1 L32.0,124.3 L32.6,116.3 L33.2,110.9 L33.9,104.5 L34.5,101.0 L35.2,96.4 L35.8,89.2 L36.4,84.9 L37.1,73.2 L37.7,69.4 L38.4,65.2 L39.0,57.7 L39.6,46.2 L40.3,39.9 L40.9,35.3 L41.6,27.8 L42.2,254.1 L42.8,244.4 L43.5,234.0 L44.1,224.5 L44.8,217.5 L45.4,197.9 L46.0,191.6 L46.7,181.9 L47.3,174.1 L48.0,170.2 L48.6,163.7 L49.2,150.4 L49.9,145.0 L50.5,132.6 L51.1,123.4 L51.8,110.9 L52.4,102.0 L53.1,97.6 L53.7,88.8 L54.3,83.6 L55.0,75.8 L55.6,72.1 L56.3,68.7 L56.9,64.3 L57.5,59.8 L58.2,53.7 L58.8,48.5 L59.5,44.9 L60.1,38.7 L60.7,35.7 L61.4,33.7 L62.0,28.1 L62.7,264.8 L63.3,261.3 L63.9,255.2 L64.6,250.5 L65.2,245.9 L65.9,238.7 L66.5,230.2 L67.1,224.8 L67.8,220.6 L68.4,215.0 L69.1,210.4 L69.7,204.9 L70.3,201.1 L71.0,196.6 L71.6,194.1 L72.2,187.7 L72.9,181.5 L73.5,176.4 L74.2,170.0 L74.8,166.8 L75.4,161.2 L76.1,158.1 L76.7,154.1 L77.4,146.1 L78.0,140.9 L78.6,136.5 L79.3,131.0 L79.9,126.7 L80.6,120.8 L81.2,115.5 L81.8,112.0 L82.5,109.2 L83.1,105.9 L83.8,103.0 L84.4,97.3 L85.0,93.9 L85.7,89.8 L86.3,84.4 L87.0,80.6 L87.6,77.0 L88.2,71.9 L88.9,68.3 L89.5,64.3 L90.1,61.0 L90.8,55.3 L91.4,50.8 L92.1,43.0 L92.7,37.7 L93.3,29.3 L94.0,27.9 L94.6,259.9 L95.3,252.7 L95.9,246.6 L96.5,239.9 L97.2,235.9 L97.8,232.4 L98.5,227.1 L99.1,221.4 L99.7,216.7 L100.4,212.9 L101.0,207.5 L101.7,201.7 L102.3,194.6 L102.9,188.9 L103.6,170.7 L104.2,161.5 L104.9,134.6 L105.5,129.6 L106.1,125.1 L106.8,119.4 L107.4,105.1 L108.1,93.6 L108.7,88.0 L109.3,83.7 L110.0,78.0 L110.6,70.6 L111.2,66.3 L111.9,60.7 L112.5,56.6 L113.2,47.9 L113.8,42.4 L114.4,38.0 L115.1,32.8 L115.7,29.6 L116.4,28.4 L117.0,257.5 L117.6,253.6 L118.3,249.5 L118.9,244.9 L119.6,239.7 L120.2,236.1 L120.8,231.8 L121.5,228.1 L122.1,223.7 L122.8,213.3 L123.4,209.1 L124.0,205.0 L124.7,198.0 L125.3,192.1 L126.0,188.8 L126.6,183.9 L127.2,176.0 L127.9,171.9 L128.5,160.1 L129.2,150.9 L129.8,131.0 L130.4,123.3 L131.1,117.3 L131.7,111.3 L132.3,105.6 L133.0,99.9 L133.6,91.6 L134.3,87.3 L134.9,80.4 L135.5,74.8 L136.2,71.4 L136.8,67.8 L137.5,61.5 L138.1,52.6 L138.7,47.6 L139.4,43.0 L140.0,39.2 L140.7,33.8 L141.3,28.8 L141.9,27.7 L142.6,274.2 L143.2,266.8 L143.9,262.6 L144.5,255.8 L145.1,250.5 L145.8,245.1 L146.4,237.8 L147.1,229.8 L147.7,223.7 L148.3,217.0 L149.0,212.2 L149.6,203.1 L150.2,194.1 L150.9,190.9 L151.5,182.7 L152.2,175.6 L152.8,169.8 L153.4,163.3 L154.1,159.0 L154.7,154.4 L155.4,147.2 L156.0,141.8 L156.6,136.1 L157.3,130.7 L157.9,123.9 L158.6,112.5 L159.2,107.0 L159.8,100.4 L160.5,92.2 L161.1,85.2 L161.8,77.7 L162.4,70.2 L163.0,64.6 L163.7,57.8 L164.3,49.8 L165.0,41.3 L165.6,35.4 L166.2,29.8 L166.9,274.6 L167.5,269.9 L168.2,263.2 L168.8,257.2 L169.4,246.2 L170.1,239.0 L170.7,234.9 L171.3,229.7 L172.0,223.1 L172.6,198.9 L173.3,192.7 L173.9,187.4 L174.5,169.2 L175.2,150.3 L175.8,137.7 L176.5,127.2 L177.1,119.7 L177.7,115.9 L178.4,108.8 L179.0,106.0 L179.7,100.8 L180.3,96.0 L180.9,88.1 L181.6,72.7 L182.2,65.9 L182.9,60.2 L183.5,55.4 L184.1,47.4 L184.8,40.6 L185.4,37.4 L186.1,33.4 L186.7,29.6 L187.3,268.9 L188.0,260.9 L188.6,255.9 L189.3,248.6 L189.9,244.7 L190.5,236.5 L191.2,232.1 L191.8,224.5 L192.4,220.6 L193.1,217.6 L193.7,211.5 L194.4,206.9 L195.0,201.9 L195.6,198.7 L196.3,191.4 L196.9,183.7 L197.6,177.9 L198.2,159.8 L198.8,155.3 L199.5,148.0 L200.1,143.4 L200.8,138.0 L201.4,130.1 L202.0,125.9 L202.7,118.7 L203.3,112.7 L204.0,104.4 L204.6,99.7 L205.2,93.7 L205.9,88.0 L206.5,83.3 L207.2,79.9 L207.8,74.9 L208.4,68.4 L209.1,58.8 L209.7,50.9 L210.3,46.7 L211.0,43.5 L211.6,36.5 L212.3,31.0 L212.9,263.5 L213.5,257.5 L214.2,250.9 L214.8,246.8 L215.5,239.2 L216.1,236.5 L216.7,231.5 L217.4,226.1 L218.0,221.8 L218.7,215.7 L219.3,213.3 L219.9,208.6 L220.6,197.7 L221.2,190.9 L221.9,186.2 L222.5,182.1 L223.1,179.8 L223.8,176.0 L224.4,163.3 L225.1,157.9 L225.7,155.1 L226.3,151.4 L227.0,145.5 L227.6,132.2 L228.3,125.7 L228.9,113.4 L229.5,99.3 L230.2,94.5 L230.8,86.4 L231.4,82.7 L232.1,79.0 L232.7,74.2 L233.4,70.5 L234.0,65.5 L234.6,55.0 L235.3,44.3 L235.9,40.6 L236.6,36.3 L237.2,33.3 L237.8,28.0 L238.5,271.0 L239.1,267.3 L239.8,259.7 L240.4,256.0 L241.0,252.6 L241.7,246.1 L242.3,236.1 L243.0,224.8 L243.6,218.2 L244.2,212.3 L244.9,206.0 L245.5,200.4 L246.2,191.8 L246.8,188.6 L247.4,182.7 L248.1,177.1 L248.7,171.1 L249.4,166.5 L250.0,160.8 L250.6,155.3 L251.3,148.3 L251.9,143.4 L252.5,139.8 L253.2,131.6 L253.8,122.8 L254.5,114.1 L255.1,109.0 L255.7,93.1 L256.4,71.6 L257.0,58.7 L257.7,53.4 L258.3,45.3 L258.9,34.1 L259.6,30.8 L260.2,246.3 L260.9,240.1 L261.5,236.6 L262.1,229.9 L262.8,224.2 L263.4,209.9 L264.1,193.0 L264.7,184.4 L265.3,174.0 L266.0,164.7 L266.6,158.7 L267.3,150.0 L267.9,133.4 L268.5,129.8 L269.2,118.9 L269.8,111.2 L270.4,106.1 L271.1,101.0 L271.7,94.9 L272.4,84.3 L273.0,77.6 L273.6,70.9 L274.3,64.3 L274.9,58.7 L275.6,50.4 L276.2,39.6 L276.8,26.4 L277.5,256.1 L278.1,235.8 L278.8,229.1 L279.4,208.6 L280.0,202.8 L280.7,191.4 L281.3,186.5 L282.0,179.0 L282.6,172.4 L283.2,166.0 L283.9,159.1 L284.5,153.7 L285.2,146.0 L285.8,141.2 L286.4,134.5 L287.1,131.3 L287.7,122.5 L288.4,114.1 L289.0,106.5 L289.6,97.1 L290.3,92.2 L290.9,85.6 L291.5,79.9 L292.2,76.0 L292.8,68.1 L293.5,62.8 L294.1,57.3 L294.7,47.3 L295.4,41.4 L296.0,36.1 L296.7,31.0 L297.3,28.9 L297.9,243.6 L298.6,236.2 L299.2,224.9 L299.9,220.2 L300.5,216.8 L301.1,206.2 L301.8,193.0 L302.4,190.1 L303.1,184.8 L303.7,179.8 L304.3,173.2 L305.0,167.4 L305.6,155.2 L306.3,149.4 L306.9,143.6 L307.5,131.4 L308.2,124.4 L308.8,119.7 L309.5,113.2 L310.1,107.3 L310.7,101.1 L311.4,92.2 L312.0,86.5 L312.6,79.3 L313.3,74.4 L313.9,66.2 L314.6,60.4 L315.2,54.4 L315.8,47.9 L316.5,40.7 L317.1,35.8 L317.8,31.1 L318.4,28.5 L319.0,245.8 L319.7,235.8 L320.3,229.0 L321.0,219.4 L321.6,212.0 L322.2,204.2 L322.9,197.8 L323.5,191.5 L324.2,186.7 L324.8,183.1 L325.4,180.2 L326.1,176.0 L326.7,171.3 L327.4,163.8 L328.0,153.4 L328.6,148.4 L329.3,140.6 L329.9,126.5 L330.5,120.0 L331.2,115.0 L331.8,111.6 L332.5,109.4 L333.1,105.8 L333.7,101.6 L334.4,98.6 L335.0,93.9 L335.7,84.3 L336.3,77.2 L336.9,67.9 L337.6,60.5 L338.2,53.6 L338.9,38.0 L339.5,32.4 L340.1,31.1 L340.8,238.7 L341.4,234.9 L342.1,221.5 L342.7,216.7 L343.3,211.3 L344.0,203.6 L344.6,199.9 L345.3,195.4 L345.9,183.4 L346.5,179.4 L347.2,174.8 L347.8,171.5 L348.5,166.1 L349.1,161.0 L349.7,156.5 L350.4,153.7 L351.0,146.0 L351.6,140.3 L352.3,135.9 L352.9,131.5 L353.6,126.3 L354.2,120.9 L354.8,117.0 L355.5,111.9 L356.1,102.4 L356.8,98.4 L357.4,94.1 L358.0,91.0 L358.7,83.0 L359.3,78.1 L360.0,74.2 L360.6,71.2 L361.2,64.9 L361.9,61.0 L362.5,54.3 L363.2,41.1 L363.8,30.0 L364.4,28.3 L365.1,237.1 L365.7,228.6 L366.4,219.6 L367.0,214.7 L367.6,203.6 L368.3,198.3 L368.9,194.6 L369.6,190.6 L370.2,183.3 L370.8,179.0 L371.5,173.3 L372.1,168.0 L372.7,159.3 L373.4,153.7 L374.0,148.0 L374.7,143.4 L375.3,140.3 L375.9,137.3 L376.6,134.0 L377.2,125.4 L377.9,121.3 L378.5,114.3 L379.1,106.8 L379.8,104.4 L380.4,101.7 L381.1,99.7 L381.7,95.3 L382.3,88.3 L383.0,82.2 L383.6,71.0 L384.3,62.1 L384.9,48.4 L385.5,44.2 L386.2,40.2 L386.8,36.0 L387.5,33.5 L388.1,30.8 L388.7,28.0 L389.4,242.0 L390.0,227.0 L390.6,196.6 L391.3,184.9 L391.9,180.0 L392.6,169.1 L393.2,158.0 L393.8,148.6 L394.5,143.0 L395.1,130.9 L395.8,124.0 L396.4,115.5 L397.0,105.8 L397.7,96.5 L398.3,91.6 L399.0,88.8 L399.6,81.6 L400.2,77.0 L400.9,71.6 L401.5,69.1 L402.2,62.1 L402.8,56.5 L403.4,51.2 L404.1,46.2 L404.7,39.7 L405.4,36.3 L406.0,31.4 L406.6,28.8 L407.3,240.4 L407.9,233.1 L408.6,224.3 L409.2,218.9 L409.8,214.1 L410.5,194.6 L411.1,189.4 L411.7,185.3 L412.4,181.9 L413.0,175.9 L413.7,170.5 L414.3,155.4 L414.9,134.6 L415.6,117.0 L416.2,108.1 L416.9,97.0 L417.5,89.3 L418.1,82.6 L418.8,76.2 L419.4,70.5 L420.1,63.0 L420.7,57.9 L421.3,52.1 L422.0,48.9 L422.6,42.8 L423.3,38.8 L423.9,34.3 L424.5,28.6 L425.2,244.9 L425.8,238.4 L426.5,233.9 L427.1,207.4 L427.7,197.2 L428.4,192.3 L429.0,189.2 L429.7,183.1 L430.3,177.3 L430.9,172.2 L431.6,169.9 L432.2,166.5 L432.8,152.8 L433.5,145.7 L434.1,127.0 L434.8,119.1 L435.4,112.8 L436.0,100.2 L436.7,79.7 L437.3,70.0 L438.0,58.1 L438.6,48.6 L439.2,38.0 L439.9,29.9 L440.5,241.6 L441.2,235.0 L441.8,229.5 L442.4,223.1 L443.1,211.7 L443.7,204.6 L444.4,197.9 L445.0,186.5 L445.6,178.1 L446.3,169.1 L446.9,159.2 L447.6,150.7 L448.2,145.7 L448.8,141.0 L449.5,130.5 L450.1,123.9 L450.7,112.4 L451.4,98.8 L452.0,88.0 L452.7,80.6 L453.3,75.9 L453.9,74.0 L454.6,71.3 L455.2,67.2 L455.9,64.0 L456.5,57.4 L457.1,51.4 L457.8,46.8 L458.4,26.8 L459.1,238.8 L459.7,235.2 L460.3,229.8 L461.0,225.7 L461.6,220.3 L462.3,216.0 L462.9,207.4 L463.5,200.9 L464.2,195.7 L464.8,187.7 L465.5,183.2 L466.1,168.4 L466.7,153.0 L467.4,144.5 L468.0,138.7 L468.7,129.1 L469.3,110.4 L469.9,103.1 L470.6,97.5 L471.2,89.5 L471.8,84.2 L472.5,76.8 L473.1,73.4 L473.8,68.7 L474.4,65.7 L475.0,60.5 L475.7,54.1 L476.3,48.1 L477.0,41.1 L477.6,28.7 L478.2,221.7 L478.9,212.4 L479.5,206.2 L480.2,199.4 L480.8,190.0 L481.4,180.8 L482.1,166.5 L482.7,153.1 L483.4,142.4 L484.0,134.5 L484.6,129.3 L485.3,120.1 L485.9,106.6 L486.6,91.3 L487.2,82.6 L487.8,68.2 L488.5,59.7 L489.1,47.7 L489.8,41.7 L490.4,33.6 L491.0,28.0 L491.7,219.8 L492.3,192.9 L492.9,167.9 L493.6,156.5 L494.2,147.1 L494.9,133.8 L495.5,117.8 L496.1,104.7 L496.8,82.6 L497.4,76.6 L498.1,54.1 L498.7,48.1 L499.3,38.6 L500.0,31.7 L500.6,226.6 L501.3,221.7 L501.9,216.9 L502.5,208.1 L503.2,197.9 L503.8,173.4 L504.5,158.8 L505.1,150.8 L505.7,130.5 L506.4,113.3 L507.0,108.2 L507.7,88.2 L508.3,81.3 L508.9,75.3 L509.6,64.7 L510.2,58.4 L510.8,46.9 L511.5,37.6 L512.1,29.8 L512.8,207.5 L513.4,202.9 L514.0,196.4 L514.7,173.2 L515.3,163.3 L516.0,156.3 L516.6,147.2 L517.2,140.0 L517.9,124.1 L518.5,104.9 L519.2,93.2 L519.8,84.1 L520.4,69.6 L521.1,62.6 L521.7,56.9 L522.4,48.3 L523.0,42.3 L523.6,34.1 L524.3,29.1 L524.9,202.4 L525.6,199.4 L526.2,174.1 L526.8,164.7 L527.5,156.6 L528.1,147.8 L528.8,134.1 L529.4,121.7 L530.0,96.6 L530.7,86.3 L531.3,72.1 L531.9,65.7 L532.6,47.8 L533.2,34.2 L533.9,29.7 L534.5,196.3 L535.1,193.5 L535.8,188.6 L536.4,184.7 L537.1,179.3 L537.7,170.8 L538.3,157.1 L539.0,149.6 L539.6,144.7 L540.3,140.3 L540.9,134.9 L541.5,130.1 L542.2,124.4 L542.8,119.8 L543.5,115.1 L544.1,109.3 L544.7,101.3 L545.4,92.8 L546.0,89.0 L546.7,85.2 L547.3,80.4 L547.9,50.4 L548.6,46.1 L549.2,38.9 L549.9,30.3 L550.5,26.9 L551.1,180.0 L551.8,170.5 L552.4,162.8 L553.0,157.0 L553.7,140.3 L554.3,123.5 L555.0,109.9 L555.6,102.6 L556.2,98.1 L556.9,93.1 L557.5,83.3 L558.2,76.5 L558.8,65.6 L559.4,52.8 L560.1,41.4 L560.7,29.1 L561.4,188.5 L562.0,181.6 L562.6,169.7 L563.3,153.5 L563.9,139.2 L564.6,124.4 L565.2,116.5 L565.8,111.8 L566.5,103.4 L567.1,86.2 L567.8,80.8 L568.4,75.6 L569.0,71.6 L569.7,67.6 L570.3,63.3 L570.9,59.6 L571.6,55.3 L572.2,48.7 L572.9,33.9 L573.5,31.7 L574.1,130.0 L574.8,120.7 L575.4,115.8 L576.1,110.9 L576.7,99.0 L577.3,94.7 L578.0,88.9 L578.6,81.6 L579.3,66.9 L579.9,49.1 L580.5,38.1 L581.2,34.5 L581.8,27.9 L582.5,203.5 L583.1,186.6 L583.7,175.2 L584.4,170.3 L585.0,165.1 L585.7,157.8 L586.3,149.1 L586.9,144.1 L587.6,129.6 L588.2,120.1 L588.9,111.2 L589.5,102.5 L590.1,93.6 L590.8,85.5 L591.4,77.8 L592.0,66.0 L592.7,60.0 L593.3,49.4 L594.0,39.2 L594.6,33.2 L595.2,27.0 L595.9,209.2 L596.5,201.7 L597.2,190.8 L597.8,185.6 L598.4,176.7 L599.1,163.1 L599.7,144.0 L600.4,123.8 L601.0,107.2 L601.6,97.7 L602.3,84.2 L602.9,77.0 L603.6,68.9 L604.2,63.1 L604.8,59.6 L605.5,54.4 L606.1,48.9 L606.8,41.9 L607.4,38.1 L608.0,31.8 L608.7,30.5 L609.3,187.7 L610.0,182.8 L610.6,178.7 L611.2,166.2 L611.9,160.4 L612.5,148.3 L613.1,139.3 L613.8,133.8 L614.4,130.2 L615.1,127.1 L615.7,122.2 L616.3,116.2 L617.0,112.6 L617.6,108.0 L618.3,105.1 L618.9,98.8 L619.5,93.0 L620.2,84.5 L620.8,79.2 L621.5,74.7 L622.1,71.5 L622.7,65.2 L623.4,51.3 L624.0,37.1 L624.7,28.5 L625.3,210.7 L625.9,204.6 L626.6,197.5 L627.2,189.6 L627.9,186.2 L628.5,174.6 L629.1,172.6 L629.8,166.7 L630.4,162.0 L631.0,158.9 L631.7,156.3 L632.3,153.6 L633.0,147.7 L633.6,139.7 L634.2,134.6 L634.9,129.3 L635.5,108.2 L636.2,103.1 L636.8,99.2 L637.4,94.9 L638.1,87.6 L638.7,82.7 L639.4,78.2 L640.0,73.1 L640.6,67.8 L641.3,60.4 L641.9,57.5 L642.6,52.0 L643.2,47.7 L643.8,40.2 L644.5,34.6 L645.1,29.5 L645.8,29.0 L646.4,211.3 L647.0,205.7 L647.7,201.2 L648.3,193.4 L649.0,186.9 L649.6,179.2 L650.2,163.8 L650.9,159.8 L651.5,151.7 L652.1,138.3 L652.8,128.5 L653.4,123.7 L654.1,115.9 L654.7,111.9 L655.3,108.3 L656.0,104.2 L656.6,98.1 L657.3,90.2 L657.9,84.0 L658.5,77.6 L659.2,71.8 L659.8,65.1 L660.5,60.3 L661.1,57.3 L661.7,52.4 L662.4,45.4 L663.0,36.8 L663.7,28.4 L664.3,212.2 L664.9,209.1 L665.6,200.0 L666.2,196.3 L666.9,191.7 L667.5,188.0 L668.1,183.6 L668.8,178.8 L669.4,172.5 L670.0,165.5 L670.7,161.6 L671.3,156.2 L672.0,142.2 L672.6,129.9 L673.2,117.1 L673.9,111.0 L674.5,106.7 L675.2,100.3 L675.8,92.6 L676.4,86.0 L677.1,76.0 L677.7,72.1 L678.4,68.9 L679.0,64.3 L679.6,61.2 L680.3,58.9 L680.9,55.2 L681.6,46.4 L682.2,36.9 L682.8,33.1 L683.5,28.8 L684.1,28.0 L684.8,208.5 L685.4,198.0 L686.0,184.1 L686.7,177.0 L687.3,170.5 L688.0,163.4 L688.6,158.0 L689.2,152.9 L689.9,147.7 L690.5,143.0 L691.1,138.7 L691.8,137.2 L692.4,130.1 L693.1,125.5 L693.7,118.9 L694.3,112.0 L695.0,108.5 L695.6,103.3 L696.3,98.2 L696.9,94.7 L697.5,88.8 L698.2,83.7 L698.8,77.0 L699.5,71.6 L700.1,68.5 L700.7,62.4 L701.4,58.8 L702.0,47.2 L702.7,42.5 L703.3,37.5 L703.9,29.7 L704.6,27.5 L705.2,194.8 L705.9,179.0 L706.5,164.7 L707.1,157.4 L707.8,144.5 L708.4,128.8 L709.1,121.5 L709.7,114.5 L710.3,108.9 L711.0,106.0 L711.6,97.8 L712.2,91.5 L712.9,85.5 L713.5,79.0 L714.2,73.7 L714.8,69.2 L715.4,53.3 L716.1,46.0 L716.7,40.6 L717.4,32.7 L718.0,29.1 L718.6,208.2 L719.3,201.6 L719.9,195.0 L720.6,181.9 L721.2,171.3 L721.8,158.4 L722.5,148.8 L723.1,143.9 L723.8,136.0 L724.4,128.2 L725.0,123.7 L725.7,119.0 L726.3,113.5 L727.0,107.3 L727.6,102.5 L728.2,95.5 L728.9,90.7 L729.5,84.9 L730.1,81.2 L730.8,76.9 L731.4,71.5 L732.1,67.5 L732.7,57.3 L733.3,51.1 L734.0,45.6 L734.6,33.1 L735.3,28.0 L735.9,204.7 L736.5,200.1 L737.2,191.4 L737.8,185.3 L738.5,180.1 L739.1,176.9 L739.7,171.3 L740.4,166.4 L741.0,150.6 L741.7,140.1 L742.3,132.4 L742.9,126.3 L743.6,111.7 L744.2,99.2 L744.9,90.6 L745.5,78.7 L746.1,73.3 L746.8,66.4 L747.4,61.0 L748.1,56.5 L748.7,50.8 L749.3,46.1 L750.0,39.0 L750.6,30.5 L751.2,197.5 L751.9,187.2 L752.5,169.3 L753.2,161.0 L753.8,156.0 L754.4,147.5 L755.1,139.6 L755.7,131.9 L756.4,127.3 L757.0,123.8 L757.6,114.2 L758.3,109.0 L758.9,104.6 L759.6,94.1 L760.2,86.8 L760.8,83.9 L761.5,79.2 L762.1,73.1 L762.8,66.2 L763.4,51.8 L764.0,43.8 L764.7,36.4 L765.3,33.0 L766.0,202.9 L766.6,195.2 L767.2,192.6 L767.9,188.9 L768.5,184.8 L769.2,170.1 L769.8,159.3 L770.4,146.7 L771.1,142.7 L771.7,135.9 L772.3,125.9 L773.0,118.7 L773.6,113.0 L774.3,107.3 L774.9,104.5 L775.5,98.7 L776.2,87.7 L776.8,82.0 L777.5,77.6 L778.1,72.2 L778.7,63.5 L779.4,56.5 L780.0,50.7 L780.7,45.2 L781.3,36.7 L781.9,30.2 L782.6,28.2 L783.2,194.3 L783.9,184.3 L784.5,178.6 L785.1,171.9 L785.8,162.1 L786.4,158.8 L787.1,148.7 L787.7,140.8 L788.3,137.8 L789.0,127.0 L789.6,117.1 L790.2,107.3 L790.9,96.0 L791.5,92.4 L792.2,81.3 L792.8,74.9 L793.4,70.8 L794.1,60.4 L794.7,56.2 L795.4,54.3 L796.0,42.9 L796.6,31.1 L797.3,29.0 L797.9,188.1 L798.6,179.6 L799.2,169.8 L799.8,152.0 L800.5,146.8 L801.1,141.6 L801.8,131.9 L802.4,122.7 L803.0,115.0 L803.7,106.8 L804.3,102.3 L805.0,97.2 L805.6,90.5 L806.2,85.4 L806.9,79.9 L807.5,76.4 L808.2,68.1 L808.8,62.1 L809.4,59.1 L810.1,56.0 L810.7,53.8 L811.3,47.9 L812.0,39.7 L812.6,31.1 L813.3,27.6 L813.9,195.7 L814.5,186.7 L815.2,183.9 L815.8,177.4 L816.5,169.7 L817.1,167.3 L817.7,154.0 L818.4,147.8 L819.0,140.0 L819.7,135.9 L820.3,131.2 L820.9,120.5 L821.6,116.0 L822.2,112.3 L822.9,106.2 L823.5,95.0 L824.1,92.3 L824.8,86.2 L825.4,82.0 L826.1,74.8 L826.7,69.3 L827.3,65.2 L828.0,63.1 L828.6,56.2 L829.3,45.1 L829.9,35.6 L830.5,29.3 L831.2,193.0 L831.8,187.0 L832.4,181.3 L833.1,175.6 L833.7,166.7 L834.4,160.6 L835.0,154.7 L835.6,150.0 L836.3,144.1 L836.9,137.3 L837.6,128.1 L838.2,119.9 L838.8,111.5 L839.5,104.7 L840.1,97.8 L840.8,83.6 L841.4,75.5 L842.0,71.2 L842.7,63.7 L843.3,52.6 L844.0,46.6 L844.6,40.6 L845.2,32.4 L845.9,31.7 L846.5,184.8 L847.2,182.1 L847.8,177.9 L848.4,173.3 L849.1,164.7 L849.7,160.3 L850.3,155.6 L851.0,151.3 L851.6,146.6 L852.3,134.5 L852.9,129.3 L853.5,125.8 L854.2,121.4 L854.8,115.3 L855.5,109.4 L856.1,102.9 L856.7,90.5 L857.4,80.4 L858.0,75.5 L858.7,65.7 L859.3,61.6 L859.9,46.9 L860.6,41.3 L861.2,30.0 L861.9,27.5 L862.5,199.0 L863.1,188.5 L863.8,183.3 L864.4,177.7 L865.1,173.6 L865.7,169.8 L866.3,160.7 L867.0,155.9 L867.6,149.5 L868.3,142.8 L868.9,138.4 L869.5,130.6 L870.2,117.5 L870.8,109.6 L871.4,103.9 L872.1,94.1 L872.7,82.0 L873.4,77.8 L874.0,72.1 L874.6,65.5 L875.3,59.9 L875.9,52.8 L876.6,46.4 L877.2,39.7 L877.8,37.9 L878.5,33.1 L879.1,31.7 L879.8,186.5 L880.4,173.6 L881.0,165.6 L881.7,161.3 L882.3,155.7 L883.0,149.4 L883.6,140.1 L884.2,134.8 L884.9,129.9 L885.5,117.7 L886.2,113.2 L886.8,107.8 L887.4,99.5 L888.1,88.6 L888.7,84.7 L889.4,68.3 L890.0,60.5 L890.6,55.7 L891.3,50.8 L891.9,44.1 L892.5,39.9 L893.2,36.4 L893.8,34.2 L894.5,30.6 L895.1,200.6 L895.7,197.2 L896.4,192.4 L897.0,186.9 L897.7,179.8 L898.3,171.6 L898.9,169.3 L899.6,157.6 L900.2,154.1 L900.9,151.1 L901.5,139.9 L902.1,133.4 L902.8,129.5 L903.4,121.3 L904.1,114.5 L904.7,107.7 L905.3,105.4 L906.0,100.3 L906.6,98.4 L907.3,94.3 L907.9,87.5 L908.5,74.0 L909.2,67.8 L909.8,63.9 L910.4,55.0 L911.1,49.2 L911.7,45.8 L912.4,33.7 L913.0,28.1 L913.6,200.4 L914.3,194.7 L914.9,187.4 L915.6,181.6 L916.2,174.1 L916.8,167.9 L917.5,148.1 L918.1,136.8 L918.8,131.7 L919.4,121.3 L920.0,109.6 L920.7,98.2 L921.3,89.8 L922.0,81.1 L922.6,68.6 L923.2,57.5 L923.9,53.4 L924.5,47.8 L925.2,43.0 L925.8,39.6 L926.4,29.6 L927.1,208.1 L927.7,202.1 L928.4,195.1 L929.0,190.8 L929.6,180.0 L930.3,174.4 L930.9,166.4 L931.5,156.6 L932.2,146.9 L932.8,140.1 L933.5,130.6 L934.1,116.0 L934.7,107.0 L935.4,101.4 L936.0,96.2 L936.7,93.6 L937.3,88.0 L937.9,52.9 L938.6,45.3 L939.2,37.6 L939.9,33.8 L940.5,194.1 L941.1,179.1 L941.8,170.1 L942.4,163.3 L943.1,156.9 L943.7,135.7 L944.3,112.9 L945.0,102.3 L945.6,94.3 L946.3,69.1 L946.9,60.7 L947.5,54.1 L948.2,21.8 L948.8,188.8 L949.5,183.9 L950.1,179.5 L950.7,171.6 L951.4,166.4 L952.0,159.5 L952.6,146.0 L953.3,140.6 L953.9,130.9 L954.6,121.9 L955.2,114.1 L955.8,108.0 L956.5,93.5 L957.1,86.4 L957.8,73.4 L958.4,70.6 L959.0,61.8 L959.7,50.8 L960.3,44.9 L961.0,40.0 L961.6,28.7 L962.2,188.7 L962.9,180.5 L963.5,168.7 L964.2,159.9 L964.8,155.6 L965.4,149.6 L966.1,138.4 L966.7,134.4 L967.4,127.6 L968.0,118.5 L968.6,110.7 L969.3,105.4 L969.9,98.4 L970.5,86.4 L971.2,71.3 L971.8,64.7 L972.5,61.4 L973.1,55.0 L973.7,46.3 L974.4,40.0 L975.0,32.1 L975.7,29.7 L976.3,181.5 L976.9,172.1 L977.6,165.6 L978.2,160.1 L978.9,152.3 L979.5,141.6 L980.1,136.7 L980.8,131.6 L981.4,127.2 L982.1,122.1 L982.7,115.7 L983.3,108.3 L984.0,105.5 L984.6,101.6 L985.3,96.0 L985.9,92.0 L986.5,85.3 L987.2,80.8 L987.8,75.8 L988.5,72.5 L989.1,69.0 L989.7,62.5 L990.4,49.4 L991.0,45.4 L991.6,42.3 L992.3,34.0 L992.9,29.2 L993.6,28.2 L994.2,189.1 L994.8,185.6 L995.5,175.7 L996.1,160.6 L996.8,157.9 L997.4,149.8 L998.0,142.5 L998.7,137.0 L999.3,106.3 L1000.0,93.3 L1000.6,88.2 L1001.2,80.8 L1001.9,64.6 L1002.5,57.0 L1003.2,51.6 L1003.8,47.6 L1004.4,43.3 L1005.1,39.2 L1005.7,36.9 L1006.4,32.1 L1007.0,29.5 L1007.6,28.0 L1008.3,176.2 L1008.9,170.9 L1009.6,168.3 L1010.2,165.4 L1010.8,160.8 L1011.5,144.1 L1012.1,139.0 L1012.7,135.6 L1013.4,130.8 L1014.0,111.4 L1014.7,101.3 L1015.3,94.6 L1015.9,80.5 L1016.6,76.9 L1017.2,70.4 L1017.9,65.0 L1018.5,52.3 L1019.1,42.8 L1019.8,36.6 L1020.4,30.5 L1021.1,165.9 L1021.7,160.3 L1022.3,152.5 L1023.0,143.4 L1023.6,135.9 L1024.3,119.6 L1024.9,113.3 L1025.5,105.8 L1026.2,97.2 L1026.8,88.0 L1027.5,81.9 L1028.1,75.5 L1028.7,70.7 L1029.4,64.8 L1030.0,55.8 L1030.6,49.7 L1031.3,46.3 L1031.9,41.2 L1032.6,34.8 L1033.2,29.4 L1033.8,27.5 L1034.5,210.9 L1035.1,198.7 L1035.8,193.8 L1036.4,190.1 L1037.0,186.5 L1037.7,183.1 L1038.3,178.9 L1039.0,174.6 L1039.6,161.6 L1040.2,154.6 L1040.9,146.1 L1041.5,133.2 L1042.2,125.6 L1042.8,118.6 L1043.4,113.6 L1044.1,101.5 L1044.7,97.4 L1045.4,93.9 L1046.0,88.2 L1046.6,76.0 L1047.3,60.5 L1047.9,52.3 L1048.6,40.4 L1049.2,35.5 L1049.8,31.4 L1050.5,28.0 L1051.1,194.4 L1051.7,181.7 L1052.4,171.6 L1053.0,167.9 L1053.7,158.9 L1054.3,145.0 L1054.9,140.7 L1055.6,136.7 L1056.2,131.8 L1056.9,126.1 L1057.5,112.9 L1058.1,110.0 L1058.8,104.8 L1059.4,96.3 L1060.1,83.2 L1060.7,79.6 L1061.3,76.6 L1062.0,66.1 L1062.6,61.7 L1063.3,48.8 L1063.9,39.3 L1064.5,32.2 L1065.2,29.6 L1065.8,198.5 L1066.5,193.8 L1067.1,185.8 L1067.7,171.4 L1068.4,158.0 L1069.0,150.1 L1069.7,136.0 L1070.3,130.4 L1070.9,119.5 L1071.6,107.1 L1072.2,101.8 L1072.8,88.4 L1073.5,75.4 L1074.1,70.5 L1074.8,65.4 L1075.4,58.1 L1076.0,51.0 L1076.7,44.0 L1077.3,40.2 L1078.0,32.9 L1078.6,28.5 L1079.2,207.0 L1079.9,201.5 L1080.5,192.9 L1081.2,179.3 L1081.8,167.6 L1082.4,156.6 L1083.1,149.7 L1083.7,145.0 L1084.4,131.0 L1085.0,125.5 L1085.6,108.5 L1086.3,103.4 L1086.9,98.3 L1087.6,84.4 L1088.2,79.7 L1088.8,72.1 L1089.5,65.4 L1090.1,60.6 L1090.7,53.1 L1091.4,48.7 L1092.0,37.3 L1092.7,34.4 L1093.3,191.3 L1093.9,185.6 L1094.6,172.9 L1095.2,159.0 L1095.9,146.2 L1096.5,142.4 L1097.1,137.1 L1097.8,127.0 L1098.4,122.3 L1099.1,117.8 L1099.7,108.8 L1100.3,102.4 L1101.0,92.4 L1101.6,87.3 L1102.3,80.9 L1102.9,71.5 L1103.5,60.8 L1104.2,56.3 L1104.8,41.2 L1105.5,35.5 L1106.1,29.4 L1106.7,27.8 L1107.4,186.7 L1108.0,177.6 L1108.7,167.5 L1109.3,160.5 L1109.9,152.8 L1110.6,140.9 L1111.2,135.1 L1111.8,130.3 L1112.5,114.7 L1113.1,99.5 L1113.8,89.9 L1114.4,84.9 L1115.0,81.2 L1115.7,65.3 L1116.3,59.7 L1117.0,51.1 L1117.6,42.8 L1118.2,36.9 L1118.9,28.6 L1119.5,209.5 L1120.2,197.6 L1120.8,184.7 L1121.4,179.1 L1122.1,169.6 L1122.7,162.5 L1123.4,157.3 L1124.0,142.4 L1124.6,139.3 L1125.3,127.6 L1125.9,121.0 L1126.6,113.4 L1127.2,104.7 L1127.8,99.9 L1128.5,89.8 L1129.1,85.9 L1129.8,76.3 L1130.4,68.3 L1131.0,61.2 L1131.7,55.2 L1132.3,47.9 L1132.9,31.6 L1133.6,28.9 L1134.2,194.1 L1134.9,188.6 L1135.5,185.3 L1136.1,177.7 L1136.8,165.6 L1137.4,156.3 L1138.1,153.9 L1138.7,147.6 L1139.3,131.5 L1140.0,120.2 L1140.6,117.6 L1141.3,111.2 L1141.9,105.7 L1142.5,94.8 L1143.2,92.3 L1143.8,85.8 L1144.5,73.3 L1145.1,62.3 L1145.7,57.8 L1146.4,51.5 L1147.0,45.9 L1147.7,38.1 L1148.3,31.1 L1148.9,187.8 L1149.6,183.7 L1150.2,176.0 L1150.8,167.9 L1151.5,161.7 L1152.1,148.9 L1152.8,144.7 L1153.4,135.2 L1154.0,122.3 L1154.7,115.3 L1155.3,112.5 L1156.0,102.7 L1156.6,95.2 L1157.2,90.1 L1157.9,83.2 L1158.5,78.0 L1159.2,72.6 L1159.8,62.7 L1160.4,49.9 L1161.1,44.1 L1161.7,38.9 L1162.4,31.6 L1163.0,28.5 L1163.6,193.0 L1164.3,182.3 L1164.9,176.7 L1165.6,172.4 L1166.2,165.1 L1166.8,150.5 L1167.5,137.0 L1168.1,130.9 L1168.8,127.0 L1169.4,122.0 L1170.0,114.7 L1170.7,110.3 L1171.3,102.4 L1171.9,98.3 L1172.6,87.2 L1173.2,76.2 L1173.9,71.3 L1174.5,66.5 L1175.1,60.2 L1175.8,46.7 L1176.4,32.8 L1177.1,28.2 L1177.7,177.7 L1178.3,167.5 L1179.0,160.8 L1179.6,155.7 L1180.3,146.5 L1180.9,137.2 L1181.5,129.3 L1182.2,121.1 L1182.8,112.1 L1183.5,96.6 L1184.1,89.5 L1184.7,83.2 L1185.4,70.9 L1186.0,65.9 L1186.7,50.0 L1187.3,40.8 L1187.9,29.8 L1188.6,27.9 L1189.2,195.5 L1189.9,187.2 L1190.5,180.7 L1191.1,174.5 L1191.8,169.3 L1192.4,165.7 L1193.0,152.0 L1193.7,147.8 L1194.3,140.4 L1195.0,134.7 L1195.6,125.7 L1196.2,119.9 L1196.9,116.7 L1197.5,111.0 L1198.2,103.5 L1198.8,99.2 L1199.4,92.5 L1200.1,85.5 L1200.7,79.2 L1201.4,74.1 L1202.0,59.1 L1202.6,47.7 L1203.3,41.9 L1203.9,39.4 L1204.6,36.3 L1205.2,29.4 L1205.8,27.7 L1206.5,176.4 L1207.1,169.8 L1207.8,165.8 L1208.4,153.1 L1209.0,137.1 L1209.7,124.8 L1210.3,119.5 L1210.9,114.9 L1211.6,110.6 L1212.2,103.6 L1212.9,98.3 L1213.5,92.2 L1214.1,84.7 L1214.8,71.8 L1215.4,66.8 L1216.1,56.6 L1216.7,47.6 L1217.3,42.2 L1218.0,34.6 L1218.6,31.0 L1219.3,28.2 L1219.9,209.1 L1220.5,205.0 L1221.2,199.9 L1221.8,195.1 L1222.5,191.3 L1223.1,172.3 L1223.7,167.0 L1224.4,162.7 L1225.0,149.8 L1225.7,144.5 L1226.3,140.1 L1226.9,133.4 L1227.6,127.9 L1228.2,122.0 L1228.9,120.4 L1229.5,118.0 L1230.1,114.2 L1230.8,103.8 L1231.4,94.5 L1232.0,84.9 L1232.7,81.2 L1233.3,77.5 L1234.0,65.5 L1234.6,54.2 L1235.2,47.5 L1235.9,42.7 L1236.5,30.7 L1237.2,203.3 L1237.8,197.8 L1238.4,185.0 L1239.1,181.7 L1239.7,178.1 L1240.4,172.9 L1241.0,167.9 L1241.6,164.8 L1242.3,161.1 L1242.9,149.0 L1243.6,139.5 L1244.2,132.7 L1244.8,115.1 L1245.5,104.8 L1246.1,96.0 L1246.8,91.6 L1247.4,85.0 L1248.0,76.0 L1248.7,72.0 L1249.3,64.9 L1250.0,60.7 L1250.6,43.0 L1251.2,38.3 L1251.9,34.1 L1252.5,30.4 L1253.1,28.5 L1253.8,204.7 L1254.4,201.3 L1255.1,181.6 L1255.7,174.6 L1256.3,169.0 L1257.0,161.4 L1257.6,152.1 L1258.3,144.5 L1258.9,140.1 L1259.5,134.4 L1260.2,131.1 L1260.8,126.2 L1261.5,121.7 L1262.1,110.5 L1262.7,104.1 L1263.4,98.8 L1264.0,93.7 L1264.7,85.4 L1265.3,77.5 L1265.9,72.8 L1266.6,62.4 L1267.2,54.6 L1267.9,49.7 L1268.5,44.9 L1269.1,39.6 L1269.8,27.7 L1270.4,204.8 L1271.0,200.8 L1271.7,197.4 L1272.3,193.8 L1273.0,188.6 L1273.6,184.3 L1274.2,176.1 L1274.9,170.0 L1275.5,164.9 L1276.2,158.9 L1276.8,154.4 L1277.4,150.6 L1278.1,144.5 L1278.7,139.1 L1279.4,127.3 L1280.0,123.7 L1280.6,111.0 L1281.3,101.8 L1281.9,94.4 L1282.6,87.6 L1283.2,82.1 L1283.8,79.0 L1284.5,68.5 L1285.1,62.0 L1285.8,58.2 L1286.4,53.3 L1287.0,48.3 L1287.7,42.2 L1288.3,29.7 L1289.0,27.9 L1289.6,204.3 L1290.2,198.5 L1290.9,193.2 L1291.5,183.8 L1292.1,176.5 L1292.8,165.8 L1293.4,159.2 L1294.1,154.1 L1294.7,147.6 L1295.3,139.4 L1296.0,131.3 L1296.6,124.9 L1297.3,119.4 L1297.9,106.4 L1298.5,97.8 L1299.2,91.5 L1299.8,84.8 L1300.5,78.4 L1301.1,70.9 L1301.7,65.0 L1302.4,54.1 L1303.0,40.5 L1303.7,33.0 L1304.3,30.3 L1304.9,198.7 L1305.6,193.4 L1306.2,188.1 L1306.9,182.9 L1307.5,175.4 L1308.1,165.9 L1308.8,160.7 L1309.4,151.7 L1310.0,146.1 L1310.7,141.2 L1311.3,136.1 L1312.0,128.0 L1312.6,116.9 L1313.2,111.1 L1313.9,106.3 L1314.5,99.2 L1315.2,91.7 L1315.8,85.1 L1316.4,81.5 L1317.1,76.7 L1317.7,67.9 L1318.4,64.3 L1319.0,57.6 L1319.6,50.4 L1320.3,44.6 L1320.9,39.1 L1321.6,27.6 L1322.2,201.1 L1322.8,193.5 L1323.5,188.5 L1324.1,178.7 L1324.8,169.0 L1325.4,164.2 L1326.0,161.2 L1326.7,157.4 L1327.3,147.1 L1328.0,141.7 L1328.6,134.5 L1329.2,131.4 L1329.9,125.6 L1330.5,116.5 L1331.1,114.4 L1331.8,108.0 L1332.4,103.1 L1333.1,96.5 L1333.7,94.3 L1334.3,84.5 L1335.0,76.1 L1335.6,71.4 L1336.3,65.7 L1336.9,61.7 L1337.5,56.1 L1338.2,50.9 L1338.8,47.0 L1339.5,36.6 L1340.1,33.2 L1340.7,28.3 L1341.4,27.9 L1342.0,206.5 L1342.7,201.6 L1343.3,191.7 L1343.9,181.9 L1344.6,173.5 L1345.2,167.4 L1345.9,164.3 L1346.5,159.0 L1347.1,151.1 L1347.8,142.1 L1348.4,137.7 L1349.1,132.5 L1349.7,119.7 L1350.3,112.8 L1351.0,108.0 L1351.6,104.8 L1352.2,99.2 L1352.9,95.9 L1353.5,83.5 L1354.2,79.6 L1354.8,73.9 L1355.4,69.0 L1356.1,65.0 L1356.7,61.3 L1357.4,54.3 L1358.0,43.6 L1358.6,35.9 L1359.3,31.1 L1359.9,28.4 L1360.6,194.8 L1361.2,188.4 L1361.8,181.8 L1362.5,179.6 L1363.1,175.7 L1363.8,171.1 L1364.4,169.1 L1365.0,158.6 L1365.7,144.6 L1366.3,138.9 L1367.0,134.9 L1367.6,129.2 L1368.2,124.1 L1368.9,118.1 L1369.5,114.4 L1370.1,108.7 L1370.8,105.4 L1371.4,99.2 L1372.1,94.1 L1372.7,89.6 L1373.3,81.2 L1374.0,76.2 L1374.6,67.5 L1375.3,61.5 L1375.9,56.7 L1376.5,49.1 L1377.2,37.9 L1377.8,34.2 L1378.5,29.7 L1379.1,28.8 L1379.7,206.5 L1380.4,197.3 L1381.0,189.5 L1381.7,185.5 L1382.3,180.5 L1382.9,168.3 L1383.6,162.0 L1384.2,151.2 L1384.9,145.2 L1385.5,140.6 L1386.1,135.0 L1386.8,126.9 L1387.4,121.2 L1388.1,115.7 L1388.7,109.3 L1389.3,103.2 L1390.0,98.8 L1390.6,92.5 L1391.2,82.2 L1391.9,74.4 L1392.5,65.3 L1393.2,59.4 L1393.8,52.8 L1394.4,45.9 L1395.1,41.5 L1395.7,31.4 L1396.4,28.8 L1397.0,199.7 L1397.6,188.8 L1398.3,183.8 L1398.9,181.3 L1399.6,171.9 L1400.2,168.3 L1400.8,165.9 L1401.5,160.1 L1402.1,144.8 L1402.8,139.9 L1403.4,134.7 L1404.0,130.0 L1404.7,125.2 L1405.3,117.1 L1406.0,110.6 L1406.6,108.2 L1407.2,101.0 L1407.9,96.1 L1408.5,92.8 L1409.2,85.2 L1409.8,79.1 L1410.4,75.0 L1411.1,69.4 L1411.7,61.0 L1412.3,59.3 L1413.0,57.3 L1413.6,53.0 L1414.3,46.4 L1414.9,42.8 L1415.5,39.7 L1416.2,36.9 L1416.8,29.7 L1417.5,203.3 L1418.1,201.2 L1418.7,199.4 L1419.4,193.6 L1420.0,188.6 L1420.7,182.3 L1421.3,171.5 L1421.9,163.6 L1422.6,158.1 L1423.2,152.1 L1423.9,148.8 L1424.5,141.9 L1425.1,134.7 L1425.8,125.5 L1426.4,117.6 L1427.1,112.2 L1427.7,107.6 L1428.3,97.5 L1429.0,92.1 L1429.6,89.5 L1430.2,68.5 L1430.9,64.5 L1431.5,60.0 L1432.2,54.0 L1432.8,46.0 L1433.4,38.5 L1434.1,34.4 L1434.7,29.5 L1435.4,27.4 L1436.0,206.1 L1436.6,198.9 L1437.3,192.0 L1437.9,183.9 L1438.6,179.0 L1439.2,173.2 L1439.8,170.4 L1440.5,165.2 L1441.1,158.3 L1441.8,152.8 L1442.4,147.7 L1443.0,142.1 L1443.7,138.5 L1444.3,132.8 L1445.0,129.6 L1445.6,125.2 L1446.2,121.2 L1446.9,108.7 L1447.5,104.4 L1448.2,98.2 L1448.8,91.6 L1449.4,89.1 L1450.1,86.0 L1450.7,84.1 L1451.3,80.6 L1452.0,71.9 L1452.6,66.1 L1453.3,62.9 L1453.9,57.9 L1454.5,49.2 L1455.2,42.1 L1455.8,38.4 L1456.5,34.3 L1457.1,30.4 L1457.7,28.8 L1458.4,201.2 L1459.0,191.1 L1459.7,185.0 L1460.3,179.2 L1460.9,173.2 L1461.6,160.5 L1462.2,154.6 L1462.9,137.1 L1463.5,135.4 L1464.1,126.2 L1464.8,122.9 L1465.4,120.5 L1466.1,113.0 L1466.7,110.6 L1467.3,105.7 L1468.0,101.6 L1468.6,92.5 L1469.3,86.5 L1469.9,83.1 L1470.5,77.7 L1471.2,68.9 L1471.8,62.3 L1472.4,57.8 L1473.1,47.1 L1473.7,37.9 L1474.4,35.2 L1475.0,200.2 L1475.6,194.2 L1476.3,189.0 L1476.9,184.1 L1477.6,175.3 L1478.2,171.7 L1478.8,164.7 L1479.5,156.9 L1480.1,153.2 L1480.8,147.6 L1481.4,143.0 L1482.0,139.0 L1482.7,132.4 L1483.3,127.6 L1484.0,121.3 L1484.6,118.1 L1485.2,113.1 L1485.9,105.4 L1486.5,100.8 L1487.2,92.2 L1487.8,87.6 L1488.4,82.8 L1489.1,75.8 L1489.7,68.3 L1490.3,64.0 L1491.0,58.5 L1491.6,51.3 L1492.3,48.3 L1492.9,38.3 L1493.5,29.7 L1494.2,27.6 L1494.8,207.9 L1495.5,200.4 L1496.1,192.1 L1496.7,185.9 L1497.4,181.1 L1498.0,174.4 L1498.7,167.3 L1499.3,164.0 L1499.9,151.1 L1500.6,145.3 L1501.2,137.9 L1501.9,132.9 L1502.5,127.6 L1503.1,115.1 L1503.8,101.7 L1504.4,95.9 L1505.1,90.7 L1505.7,84.0 L1506.3,80.0 L1507.0,75.4 L1507.6,71.9 L1508.3,62.9 L1508.9,58.5 L1509.5,55.7 L1510.2,48.3 L1510.8,44.0 L1511.4,39.9 L1512.1,34.6 L1512.7,28.9 L1513.4,203.6 L1514.0,198.9 L1514.6,192.5 L1515.3,184.1 L1515.9,177.3 L1516.6,171.1 L1517.2,165.1 L1517.8,159.4 L1518.5,153.6 L1519.1,144.4 L1519.8,139.6 L1520.4,132.2 L1521.0,120.7 L1521.7,116.0 L1522.3,109.6 L1523.0,101.4 L1523.6,96.0 L1524.2,87.8 L1524.9,82.7 L1525.5,74.7 L1526.2,71.3 L1526.8,66.9 L1527.4,59.9 L1528.1,55.2 L1528.7,50.9 L1529.4,48.0 L1530.0,42.2 L1530.6,39.8 L1531.3,35.5 L1531.9,28.0 L1532.5,208.0 L1533.2,203.3 L1533.8,196.1 L1534.5,189.4 L1535.1,181.7 L1535.7,176.0 L1536.4,171.6 L1537.0,166.2 L1537.7,162.1 L1538.3,157.0 L1538.9,151.4 L1539.6,144.4 L1540.2,141.1 L1540.9,136.5 L1541.5,130.1 L1542.1,123.0 L1542.8,120.0 L1543.4,117.3 L1544.1,113.8 L1544.7,107.4 L1545.3,104.1 L1546.0,100.0 L1546.6,95.8 L1547.3,85.3 L1547.9,76.6 L1548.5,70.7 L1549.2,66.3 L1549.8,61.5 L1550.4,56.7 L1551.1,49.4 L1551.7,42.6 L1552.4,38.6 L1553.0,31.8 L1553.6,30.9 L1554.3,197.2 L1554.9,190.4 L1555.6,185.0 L1556.2,182.2 L1556.8,177.9 L1557.5,174.0 L1558.1,170.3 L1558.8,166.8 L1559.4,162.3 L1560.0,157.0 L1560.7,140.5 L1561.3,134.2 L1562.0,128.0 L1562.6,120.3 L1563.2,108.6 L1563.9,102.9 L1564.5,94.8 L1565.2,90.3 L1565.8,87.6 L1566.4,84.4 L1567.1,76.3 L1567.7,72.1 L1568.4,66.9 L1569.0,63.7 L1569.6,60.3 L1570.3,55.5 L1570.9,47.1 L1571.5,41.0 L1572.2,38.2 L1572.8,31.8 L1573.5,29.5 L1574.1,208.9 L1574.7,200.0 L1575.4,187.5 L1576.0,175.4 L1576.7,167.8 L1577.3,161.4 L1577.9,156.6 L1578.6,148.3 L1579.2,138.2 L1579.9,133.3 L1580.5,130.2 L1581.1,120.8 L1581.8,113.6 L1582.4,104.1 L1583.1,99.0 L1583.7,92.8 L1584.3,84.3 L1585.0,78.1 L1585.6,74.4 L1586.3,69.0 L1586.9,63.8 L1587.5,55.8 L1588.2,50.5 L1588.8,45.3 L1589.5,38.7 L1590.1,194.5 L1590.7,189.4 L1591.4,180.9 L1592.0,170.3 L1592.6,158.2 L1593.3,149.7 L1593.9,141.9 L1594.6,137.0 L1595.2,127.6 L1595.8,113.9 L1596.5,108.4 L1597.1,95.6 L1597.8,88.1 L1598.4,81.4 L1599.0,69.6 L1599.7,66.7 L1600,380 L0,380 Z" fill="rgba(232,168,68,.10)"/><path d="M0.0,275.4 L0.6,264.5 L1.3,243.4 L1.9,240.9 L2.6,231.8 L3.2,227.1 L3.8,216.9 L4.5,210.5 L5.1,197.5 L5.8,187.9 L6.4,181.4 L7.0,176.2 L7.7,170.3 L8.3,162.6 L9.0,158.3 L9.6,151.1 L10.2,142.5 L10.9,134.2 L11.5,127.3 L12.1,123.5 L12.8,119.1 L13.4,114.8 L14.1,107.8 L14.7,102.6 L15.3,93.1 L16.0,82.9 L16.6,77.5 L17.3,68.6 L17.9,60.6 L18.5,43.8 L19.2,39.0 L19.8,28.9 L20.5,268.4 L21.1,258.5 L21.7,251.7 L22.4,240.8 L23.0,230.6 L23.7,224.7 L24.3,212.2 L24.9,208.0 L25.6,199.1 L26.2,194.6 L26.9,186.5 L27.5,181.8 L28.1,172.1 L28.8,163.7 L29.4,157.2 L30.0,148.8 L30.7,140.1 L31.3,132.1 L32.0,124.3 L32.6,116.3 L33.2,110.9 L33.9,104.5 L34.5,101.0 L35.2,96.4 L35.8,89.2 L36.4,84.9 L37.1,73.2 L37.7,69.4 L38.4,65.2 L39.0,57.7 L39.6,46.2 L40.3,39.9 L40.9,35.3 L41.6,27.8 L42.2,254.1 L42.8,244.4 L43.5,234.0 L44.1,224.5 L44.8,217.5 L45.4,197.9 L46.0,191.6 L46.7,181.9 L47.3,174.1 L48.0,170.2 L48.6,163.7 L49.2,150.4 L49.9,145.0 L50.5,132.6 L51.1,123.4 L51.8,110.9 L52.4,102.0 L53.1,97.6 L53.7,88.8 L54.3,83.6 L55.0,75.8 L55.6,72.1 L56.3,68.7 L56.9,64.3 L57.5,59.8 L58.2,53.7 L58.8,48.5 L59.5,44.9 L60.1,38.7 L60.7,35.7 L61.4,33.7 L62.0,28.1 L62.7,264.8 L63.3,261.3 L63.9,255.2 L64.6,250.5 L65.2,245.9 L65.9,238.7 L66.5,230.2 L67.1,224.8 L67.8,220.6 L68.4,215.0 L69.1,210.4 L69.7,204.9 L70.3,201.1 L71.0,196.6 L71.6,194.1 L72.2,187.7 L72.9,181.5 L73.5,176.4 L74.2,170.0 L74.8,166.8 L75.4,161.2 L76.1,158.1 L76.7,154.1 L77.4,146.1 L78.0,140.9 L78.6,136.5 L79.3,131.0 L79.9,126.7 L80.6,120.8 L81.2,115.5 L81.8,112.0 L82.5,109.2 L83.1,105.9 L83.8,103.0 L84.4,97.3 L85.0,93.9 L85.7,89.8 L86.3,84.4 L87.0,80.6 L87.6,77.0 L88.2,71.9 L88.9,68.3 L89.5,64.3 L90.1,61.0 L90.8,55.3 L91.4,50.8 L92.1,43.0 L92.7,37.7 L93.3,29.3 L94.0,27.9 L94.6,259.9 L95.3,252.7 L95.9,246.6 L96.5,239.9 L97.2,235.9 L97.8,232.4 L98.5,227.1 L99.1,221.4 L99.7,216.7 L100.4,212.9 L101.0,207.5 L101.7,201.7 L102.3,194.6 L102.9,188.9 L103.6,170.7 L104.2,161.5 L104.9,134.6 L105.5,129.6 L106.1,125.1 L106.8,119.4 L107.4,105.1 L108.1,93.6 L108.7,88.0 L109.3,83.7 L110.0,78.0 L110.6,70.6 L111.2,66.3 L111.9,60.7 L112.5,56.6 L113.2,47.9 L113.8,42.4 L114.4,38.0 L115.1,32.8 L115.7,29.6 L116.4,28.4 L117.0,257.5 L117.6,253.6 L118.3,249.5 L118.9,244.9 L119.6,239.7 L120.2,236.1 L120.8,231.8 L121.5,228.1 L122.1,223.7 L122.8,213.3 L123.4,209.1 L124.0,205.0 L124.7,198.0 L125.3,192.1 L126.0,188.8 L126.6,183.9 L127.2,176.0 L127.9,171.9 L128.5,160.1 L129.2,150.9 L129.8,131.0 L130.4,123.3 L131.1,117.3 L131.7,111.3 L132.3,105.6 L133.0,99.9 L133.6,91.6 L134.3,87.3 L134.9,80.4 L135.5,74.8 L136.2,71.4 L136.8,67.8 L137.5,61.5 L138.1,52.6 L138.7,47.6 L139.4,43.0 L140.0,39.2 L140.7,33.8 L141.3,28.8 L141.9,27.7 L142.6,274.2 L143.2,266.8 L143.9,262.6 L144.5,255.8 L145.1,250.5 L145.8,245.1 L146.4,237.8 L147.1,229.8 L147.7,223.7 L148.3,217.0 L149.0,212.2 L149.6,203.1 L150.2,194.1 L150.9,190.9 L151.5,182.7 L152.2,175.6 L152.8,169.8 L153.4,163.3 L154.1,159.0 L154.7,154.4 L155.4,147.2 L156.0,141.8 L156.6,136.1 L157.3,130.7 L157.9,123.9 L158.6,112.5 L159.2,107.0 L159.8,100.4 L160.5,92.2 L161.1,85.2 L161.8,77.7 L162.4,70.2 L163.0,64.6 L163.7,57.8 L164.3,49.8 L165.0,41.3 L165.6,35.4 L166.2,29.8 L166.9,274.6 L167.5,269.9 L168.2,263.2 L168.8,257.2 L169.4,246.2 L170.1,239.0 L170.7,234.9 L171.3,229.7 L172.0,223.1 L172.6,198.9 L173.3,192.7 L173.9,187.4 L174.5,169.2 L175.2,150.3 L175.8,137.7 L176.5,127.2 L177.1,119.7 L177.7,115.9 L178.4,108.8 L179.0,106.0 L179.7,100.8 L180.3,96.0 L180.9,88.1 L181.6,72.7 L182.2,65.9 L182.9,60.2 L183.5,55.4 L184.1,47.4 L184.8,40.6 L185.4,37.4 L186.1,33.4 L186.7,29.6 L187.3,268.9 L188.0,260.9 L188.6,255.9 L189.3,248.6 L189.9,244.7 L190.5,236.5 L191.2,232.1 L191.8,224.5 L192.4,220.6 L193.1,217.6 L193.7,211.5 L194.4,206.9 L195.0,201.9 L195.6,198.7 L196.3,191.4 L196.9,183.7 L197.6,177.9 L198.2,159.8 L198.8,155.3 L199.5,148.0 L200.1,143.4 L200.8,138.0 L201.4,130.1 L202.0,125.9 L202.7,118.7 L203.3,112.7 L204.0,104.4 L204.6,99.7 L205.2,93.7 L205.9,88.0 L206.5,83.3 L207.2,79.9 L207.8,74.9 L208.4,68.4 L209.1,58.8 L209.7,50.9 L210.3,46.7 L211.0,43.5 L211.6,36.5 L212.3,31.0 L212.9,263.5 L213.5,257.5 L214.2,250.9 L214.8,246.8 L215.5,239.2 L216.1,236.5 L216.7,231.5 L217.4,226.1 L218.0,221.8 L218.7,215.7 L219.3,213.3 L219.9,208.6 L220.6,197.7 L221.2,190.9 L221.9,186.2 L222.5,182.1 L223.1,179.8 L223.8,176.0 L224.4,163.3 L225.1,157.9 L225.7,155.1 L226.3,151.4 L227.0,145.5 L227.6,132.2 L228.3,125.7 L228.9,113.4 L229.5,99.3 L230.2,94.5 L230.8,86.4 L231.4,82.7 L232.1,79.0 L232.7,74.2 L233.4,70.5 L234.0,65.5 L234.6,55.0 L235.3,44.3 L235.9,40.6 L236.6,36.3 L237.2,33.3 L237.8,28.0 L238.5,271.0 L239.1,267.3 L239.8,259.7 L240.4,256.0 L241.0,252.6 L241.7,246.1 L242.3,236.1 L243.0,224.8 L243.6,218.2 L244.2,212.3 L244.9,206.0 L245.5,200.4 L246.2,191.8 L246.8,188.6 L247.4,182.7 L248.1,177.1 L248.7,171.1 L249.4,166.5 L250.0,160.8 L250.6,155.3 L251.3,148.3 L251.9,143.4 L252.5,139.8 L253.2,131.6 L253.8,122.8 L254.5,114.1 L255.1,109.0 L255.7,93.1 L256.4,71.6 L257.0,58.7 L257.7,53.4 L258.3,45.3 L258.9,34.1 L259.6,30.8 L260.2,246.3 L260.9,240.1 L261.5,236.6 L262.1,229.9 L262.8,224.2 L263.4,209.9 L264.1,193.0 L264.7,184.4 L265.3,174.0 L266.0,164.7 L266.6,158.7 L267.3,150.0 L267.9,133.4 L268.5,129.8 L269.2,118.9 L269.8,111.2 L270.4,106.1 L271.1,101.0 L271.7,94.9 L272.4,84.3 L273.0,77.6 L273.6,70.9 L274.3,64.3 L274.9,58.7 L275.6,50.4 L276.2,39.6 L276.8,26.4 L277.5,256.1 L278.1,235.8 L278.8,229.1 L279.4,208.6 L280.0,202.8 L280.7,191.4 L281.3,186.5 L282.0,179.0 L282.6,172.4 L283.2,166.0 L283.9,159.1 L284.5,153.7 L285.2,146.0 L285.8,141.2 L286.4,134.5 L287.1,131.3 L287.7,122.5 L288.4,114.1 L289.0,106.5 L289.6,97.1 L290.3,92.2 L290.9,85.6 L291.5,79.9 L292.2,76.0 L292.8,68.1 L293.5,62.8 L294.1,57.3 L294.7,47.3 L295.4,41.4 L296.0,36.1 L296.7,31.0 L297.3,28.9 L297.9,243.6 L298.6,236.2 L299.2,224.9 L299.9,220.2 L300.5,216.8 L301.1,206.2 L301.8,193.0 L302.4,190.1 L303.1,184.8 L303.7,179.8 L304.3,173.2 L305.0,167.4 L305.6,155.2 L306.3,149.4 L306.9,143.6 L307.5,131.4 L308.2,124.4 L308.8,119.7 L309.5,113.2 L310.1,107.3 L310.7,101.1 L311.4,92.2 L312.0,86.5 L312.6,79.3 L313.3,74.4 L313.9,66.2 L314.6,60.4 L315.2,54.4 L315.8,47.9 L316.5,40.7 L317.1,35.8 L317.8,31.1 L318.4,28.5 L319.0,245.8 L319.7,235.8 L320.3,229.0 L321.0,219.4 L321.6,212.0 L322.2,204.2 L322.9,197.8 L323.5,191.5 L324.2,186.7 L324.8,183.1 L325.4,180.2 L326.1,176.0 L326.7,171.3 L327.4,163.8 L328.0,153.4 L328.6,148.4 L329.3,140.6 L329.9,126.5 L330.5,120.0 L331.2,115.0 L331.8,111.6 L332.5,109.4 L333.1,105.8 L333.7,101.6 L334.4,98.6 L335.0,93.9 L335.7,84.3 L336.3,77.2 L336.9,67.9 L337.6,60.5 L338.2,53.6 L338.9,38.0 L339.5,32.4 L340.1,31.1 L340.8,238.7 L341.4,234.9 L342.1,221.5 L342.7,216.7 L343.3,211.3 L344.0,203.6 L344.6,199.9 L345.3,195.4 L345.9,183.4 L346.5,179.4 L347.2,174.8 L347.8,171.5 L348.5,166.1 L349.1,161.0 L349.7,156.5 L350.4,153.7 L351.0,146.0 L351.6,140.3 L352.3,135.9 L352.9,131.5 L353.6,126.3 L354.2,120.9 L354.8,117.0 L355.5,111.9 L356.1,102.4 L356.8,98.4 L357.4,94.1 L358.0,91.0 L358.7,83.0 L359.3,78.1 L360.0,74.2 L360.6,71.2 L361.2,64.9 L361.9,61.0 L362.5,54.3 L363.2,41.1 L363.8,30.0 L364.4,28.3 L365.1,237.1 L365.7,228.6 L366.4,219.6 L367.0,214.7 L367.6,203.6 L368.3,198.3 L368.9,194.6 L369.6,190.6 L370.2,183.3 L370.8,179.0 L371.5,173.3 L372.1,168.0 L372.7,159.3 L373.4,153.7 L374.0,148.0 L374.7,143.4 L375.3,140.3 L375.9,137.3 L376.6,134.0 L377.2,125.4 L377.9,121.3 L378.5,114.3 L379.1,106.8 L379.8,104.4 L380.4,101.7 L381.1,99.7 L381.7,95.3 L382.3,88.3 L383.0,82.2 L383.6,71.0 L384.3,62.1 L384.9,48.4 L385.5,44.2 L386.2,40.2 L386.8,36.0 L387.5,33.5 L388.1,30.8 L388.7,28.0 L389.4,242.0 L390.0,227.0 L390.6,196.6 L391.3,184.9 L391.9,180.0 L392.6,169.1 L393.2,158.0 L393.8,148.6 L394.5,143.0 L395.1,130.9 L395.8,124.0 L396.4,115.5 L397.0,105.8 L397.7,96.5 L398.3,91.6 L399.0,88.8 L399.6,81.6 L400.2,77.0 L400.9,71.6 L401.5,69.1 L402.2,62.1 L402.8,56.5 L403.4,51.2 L404.1,46.2 L404.7,39.7 L405.4,36.3 L406.0,31.4 L406.6,28.8 L407.3,240.4 L407.9,233.1 L408.6,224.3 L409.2,218.9 L409.8,214.1 L410.5,194.6 L411.1,189.4 L411.7,185.3 L412.4,181.9 L413.0,175.9 L413.7,170.5 L414.3,155.4 L414.9,134.6 L415.6,117.0 L416.2,108.1 L416.9,97.0 L417.5,89.3 L418.1,82.6 L418.8,76.2 L419.4,70.5 L420.1,63.0 L420.7,57.9 L421.3,52.1 L422.0,48.9 L422.6,42.8 L423.3,38.8 L423.9,34.3 L424.5,28.6 L425.2,244.9 L425.8,238.4 L426.5,233.9 L427.1,207.4 L427.7,197.2 L428.4,192.3 L429.0,189.2 L429.7,183.1 L430.3,177.3 L430.9,172.2 L431.6,169.9 L432.2,166.5 L432.8,152.8 L433.5,145.7 L434.1,127.0 L434.8,119.1 L435.4,112.8 L436.0,100.2 L436.7,79.7 L437.3,70.0 L438.0,58.1 L438.6,48.6 L439.2,38.0 L439.9,29.9 L440.5,241.6 L441.2,235.0 L441.8,229.5 L442.4,223.1 L443.1,211.7 L443.7,204.6 L444.4,197.9 L445.0,186.5 L445.6,178.1 L446.3,169.1 L446.9,159.2 L447.6,150.7 L448.2,145.7 L448.8,141.0 L449.5,130.5 L450.1,123.9 L450.7,112.4 L451.4,98.8 L452.0,88.0 L452.7,80.6 L453.3,75.9 L453.9,74.0 L454.6,71.3 L455.2,67.2 L455.9,64.0 L456.5,57.4 L457.1,51.4 L457.8,46.8 L458.4,26.8 L459.1,238.8 L459.7,235.2 L460.3,229.8 L461.0,225.7 L461.6,220.3 L462.3,216.0 L462.9,207.4 L463.5,200.9 L464.2,195.7 L464.8,187.7 L465.5,183.2 L466.1,168.4 L466.7,153.0 L467.4,144.5 L468.0,138.7 L468.7,129.1 L469.3,110.4 L469.9,103.1 L470.6,97.5 L471.2,89.5 L471.8,84.2 L472.5,76.8 L473.1,73.4 L473.8,68.7 L474.4,65.7 L475.0,60.5 L475.7,54.1 L476.3,48.1 L477.0,41.1 L477.6,28.7 L478.2,221.7 L478.9,212.4 L479.5,206.2 L480.2,199.4 L480.8,190.0 L481.4,180.8 L482.1,166.5 L482.7,153.1 L483.4,142.4 L484.0,134.5 L484.6,129.3 L485.3,120.1 L485.9,106.6 L486.6,91.3 L487.2,82.6 L487.8,68.2 L488.5,59.7 L489.1,47.7 L489.8,41.7 L490.4,33.6 L491.0,28.0 L491.7,219.8 L492.3,192.9 L492.9,167.9 L493.6,156.5 L494.2,147.1 L494.9,133.8 L495.5,117.8 L496.1,104.7 L496.8,82.6 L497.4,76.6 L498.1,54.1 L498.7,48.1 L499.3,38.6 L500.0,31.7 L500.6,226.6 L501.3,221.7 L501.9,216.9 L502.5,208.1 L503.2,197.9 L503.8,173.4 L504.5,158.8 L505.1,150.8 L505.7,130.5 L506.4,113.3 L507.0,108.2 L507.7,88.2 L508.3,81.3 L508.9,75.3 L509.6,64.7 L510.2,58.4 L510.8,46.9 L511.5,37.6 L512.1,29.8 L512.8,207.5 L513.4,202.9 L514.0,196.4 L514.7,173.2 L515.3,163.3 L516.0,156.3 L516.6,147.2 L517.2,140.0 L517.9,124.1 L518.5,104.9 L519.2,93.2 L519.8,84.1 L520.4,69.6 L521.1,62.6 L521.7,56.9 L522.4,48.3 L523.0,42.3 L523.6,34.1 L524.3,29.1 L524.9,202.4 L525.6,199.4 L526.2,174.1 L526.8,164.7 L527.5,156.6 L528.1,147.8 L528.8,134.1 L529.4,121.7 L530.0,96.6 L530.7,86.3 L531.3,72.1 L531.9,65.7 L532.6,47.8 L533.2,34.2 L533.9,29.7 L534.5,196.3 L535.1,193.5 L535.8,188.6 L536.4,184.7 L537.1,179.3 L537.7,170.8 L538.3,157.1 L539.0,149.6 L539.6,144.7 L540.3,140.3 L540.9,134.9 L541.5,130.1 L542.2,124.4 L542.8,119.8 L543.5,115.1 L544.1,109.3 L544.7,101.3 L545.4,92.8 L546.0,89.0 L546.7,85.2 L547.3,80.4 L547.9,50.4 L548.6,46.1 L549.2,38.9 L549.9,30.3 L550.5,26.9 L551.1,180.0 L551.8,170.5 L552.4,162.8 L553.0,157.0 L553.7,140.3 L554.3,123.5 L555.0,109.9 L555.6,102.6 L556.2,98.1 L556.9,93.1 L557.5,83.3 L558.2,76.5 L558.8,65.6 L559.4,52.8 L560.1,41.4 L560.7,29.1 L561.4,188.5 L562.0,181.6 L562.6,169.7 L563.3,153.5 L563.9,139.2 L564.6,124.4 L565.2,116.5 L565.8,111.8 L566.5,103.4 L567.1,86.2 L567.8,80.8 L568.4,75.6 L569.0,71.6 L569.7,67.6 L570.3,63.3 L570.9,59.6 L571.6,55.3 L572.2,48.7 L572.9,33.9 L573.5,31.7 L574.1,130.0 L574.8,120.7 L575.4,115.8 L576.1,110.9 L576.7,99.0 L577.3,94.7 L578.0,88.9 L578.6,81.6 L579.3,66.9 L579.9,49.1 L580.5,38.1 L581.2,34.5 L581.8,27.9 L582.5,203.5 L583.1,186.6 L583.7,175.2 L584.4,170.3 L585.0,165.1 L585.7,157.8 L586.3,149.1 L586.9,144.1 L587.6,129.6 L588.2,120.1 L588.9,111.2 L589.5,102.5 L590.1,93.6 L590.8,85.5 L591.4,77.8 L592.0,66.0 L592.7,60.0 L593.3,49.4 L594.0,39.2 L594.6,33.2 L595.2,27.0 L595.9,209.2 L596.5,201.7 L597.2,190.8 L597.8,185.6 L598.4,176.7 L599.1,163.1 L599.7,144.0 L600.4,123.8 L601.0,107.2 L601.6,97.7 L602.3,84.2 L602.9,77.0 L603.6,68.9 L604.2,63.1 L604.8,59.6 L605.5,54.4 L606.1,48.9 L606.8,41.9 L607.4,38.1 L608.0,31.8 L608.7,30.5 L609.3,187.7 L610.0,182.8 L610.6,178.7 L611.2,166.2 L611.9,160.4 L612.5,148.3 L613.1,139.3 L613.8,133.8 L614.4,130.2 L615.1,127.1 L615.7,122.2 L616.3,116.2 L617.0,112.6 L617.6,108.0 L618.3,105.1 L618.9,98.8 L619.5,93.0 L620.2,84.5 L620.8,79.2 L621.5,74.7 L622.1,71.5 L622.7,65.2 L623.4,51.3 L624.0,37.1 L624.7,28.5 L625.3,210.7 L625.9,204.6 L626.6,197.5 L627.2,189.6 L627.9,186.2 L628.5,174.6 L629.1,172.6 L629.8,166.7 L630.4,162.0 L631.0,158.9 L631.7,156.3 L632.3,153.6 L633.0,147.7 L633.6,139.7 L634.2,134.6 L634.9,129.3 L635.5,108.2 L636.2,103.1 L636.8,99.2 L637.4,94.9 L638.1,87.6 L638.7,82.7 L639.4,78.2 L640.0,73.1 L640.6,67.8 L641.3,60.4 L641.9,57.5 L642.6,52.0 L643.2,47.7 L643.8,40.2 L644.5,34.6 L645.1,29.5 L645.8,29.0 L646.4,211.3 L647.0,205.7 L647.7,201.2 L648.3,193.4 L649.0,186.9 L649.6,179.2 L650.2,163.8 L650.9,159.8 L651.5,151.7 L652.1,138.3 L652.8,128.5 L653.4,123.7 L654.1,115.9 L654.7,111.9 L655.3,108.3 L656.0,104.2 L656.6,98.1 L657.3,90.2 L657.9,84.0 L658.5,77.6 L659.2,71.8 L659.8,65.1 L660.5,60.3 L661.1,57.3 L661.7,52.4 L662.4,45.4 L663.0,36.8 L663.7,28.4 L664.3,212.2 L664.9,209.1 L665.6,200.0 L666.2,196.3 L666.9,191.7 L667.5,188.0 L668.1,183.6 L668.8,178.8 L669.4,172.5 L670.0,165.5 L670.7,161.6 L671.3,156.2 L672.0,142.2 L672.6,129.9 L673.2,117.1 L673.9,111.0 L674.5,106.7 L675.2,100.3 L675.8,92.6 L676.4,86.0 L677.1,76.0 L677.7,72.1 L678.4,68.9 L679.0,64.3 L679.6,61.2 L680.3,58.9 L680.9,55.2 L681.6,46.4 L682.2,36.9 L682.8,33.1 L683.5,28.8 L684.1,28.0 L684.8,208.5 L685.4,198.0 L686.0,184.1 L686.7,177.0 L687.3,170.5 L688.0,163.4 L688.6,158.0 L689.2,152.9 L689.9,147.7 L690.5,143.0 L691.1,138.7 L691.8,137.2 L692.4,130.1 L693.1,125.5 L693.7,118.9 L694.3,112.0 L695.0,108.5 L695.6,103.3 L696.3,98.2 L696.9,94.7 L697.5,88.8 L698.2,83.7 L698.8,77.0 L699.5,71.6 L700.1,68.5 L700.7,62.4 L701.4,58.8 L702.0,47.2 L702.7,42.5 L703.3,37.5 L703.9,29.7 L704.6,27.5 L705.2,194.8 L705.9,179.0 L706.5,164.7 L707.1,157.4 L707.8,144.5 L708.4,128.8 L709.1,121.5 L709.7,114.5 L710.3,108.9 L711.0,106.0 L711.6,97.8 L712.2,91.5 L712.9,85.5 L713.5,79.0 L714.2,73.7 L714.8,69.2 L715.4,53.3 L716.1,46.0 L716.7,40.6 L717.4,32.7 L718.0,29.1 L718.6,208.2 L719.3,201.6 L719.9,195.0 L720.6,181.9 L721.2,171.3 L721.8,158.4 L722.5,148.8 L723.1,143.9 L723.8,136.0 L724.4,128.2 L725.0,123.7 L725.7,119.0 L726.3,113.5 L727.0,107.3 L727.6,102.5 L728.2,95.5 L728.9,90.7 L729.5,84.9 L730.1,81.2 L730.8,76.9 L731.4,71.5 L732.1,67.5 L732.7,57.3 L733.3,51.1 L734.0,45.6 L734.6,33.1 L735.3,28.0 L735.9,204.7 L736.5,200.1 L737.2,191.4 L737.8,185.3 L738.5,180.1 L739.1,176.9 L739.7,171.3 L740.4,166.4 L741.0,150.6 L741.7,140.1 L742.3,132.4 L742.9,126.3 L743.6,111.7 L744.2,99.2 L744.9,90.6 L745.5,78.7 L746.1,73.3 L746.8,66.4 L747.4,61.0 L748.1,56.5 L748.7,50.8 L749.3,46.1 L750.0,39.0 L750.6,30.5 L751.2,197.5 L751.9,187.2 L752.5,169.3 L753.2,161.0 L753.8,156.0 L754.4,147.5 L755.1,139.6 L755.7,131.9 L756.4,127.3 L757.0,123.8 L757.6,114.2 L758.3,109.0 L758.9,104.6 L759.6,94.1 L760.2,86.8 L760.8,83.9 L761.5,79.2 L762.1,73.1 L762.8,66.2 L763.4,51.8 L764.0,43.8 L764.7,36.4 L765.3,33.0 L766.0,202.9 L766.6,195.2 L767.2,192.6 L767.9,188.9 L768.5,184.8 L769.2,170.1 L769.8,159.3 L770.4,146.7 L771.1,142.7 L771.7,135.9 L772.3,125.9 L773.0,118.7 L773.6,113.0 L774.3,107.3 L774.9,104.5 L775.5,98.7 L776.2,87.7 L776.8,82.0 L777.5,77.6 L778.1,72.2 L778.7,63.5 L779.4,56.5 L780.0,50.7 L780.7,45.2 L781.3,36.7 L781.9,30.2 L782.6,28.2 L783.2,194.3 L783.9,184.3 L784.5,178.6 L785.1,171.9 L785.8,162.1 L786.4,158.8 L787.1,148.7 L787.7,140.8 L788.3,137.8 L789.0,127.0 L789.6,117.1 L790.2,107.3 L790.9,96.0 L791.5,92.4 L792.2,81.3 L792.8,74.9 L793.4,70.8 L794.1,60.4 L794.7,56.2 L795.4,54.3 L796.0,42.9 L796.6,31.1 L797.3,29.0 L797.9,188.1 L798.6,179.6 L799.2,169.8 L799.8,152.0 L800.5,146.8 L801.1,141.6 L801.8,131.9 L802.4,122.7 L803.0,115.0 L803.7,106.8 L804.3,102.3 L805.0,97.2 L805.6,90.5 L806.2,85.4 L806.9,79.9 L807.5,76.4 L808.2,68.1 L808.8,62.1 L809.4,59.1 L810.1,56.0 L810.7,53.8 L811.3,47.9 L812.0,39.7 L812.6,31.1 L813.3,27.6 L813.9,195.7 L814.5,186.7 L815.2,183.9 L815.8,177.4 L816.5,169.7 L817.1,167.3 L817.7,154.0 L818.4,147.8 L819.0,140.0 L819.7,135.9 L820.3,131.2 L820.9,120.5 L821.6,116.0 L822.2,112.3 L822.9,106.2 L823.5,95.0 L824.1,92.3 L824.8,86.2 L825.4,82.0 L826.1,74.8 L826.7,69.3 L827.3,65.2 L828.0,63.1 L828.6,56.2 L829.3,45.1 L829.9,35.6 L830.5,29.3 L831.2,193.0 L831.8,187.0 L832.4,181.3 L833.1,175.6 L833.7,166.7 L834.4,160.6 L835.0,154.7 L835.6,150.0 L836.3,144.1 L836.9,137.3 L837.6,128.1 L838.2,119.9 L838.8,111.5 L839.5,104.7 L840.1,97.8 L840.8,83.6 L841.4,75.5 L842.0,71.2 L842.7,63.7 L843.3,52.6 L844.0,46.6 L844.6,40.6 L845.2,32.4 L845.9,31.7 L846.5,184.8 L847.2,182.1 L847.8,177.9 L848.4,173.3 L849.1,164.7 L849.7,160.3 L850.3,155.6 L851.0,151.3 L851.6,146.6 L852.3,134.5 L852.9,129.3 L853.5,125.8 L854.2,121.4 L854.8,115.3 L855.5,109.4 L856.1,102.9 L856.7,90.5 L857.4,80.4 L858.0,75.5 L858.7,65.7 L859.3,61.6 L859.9,46.9 L860.6,41.3 L861.2,30.0 L861.9,27.5 L862.5,199.0 L863.1,188.5 L863.8,183.3 L864.4,177.7 L865.1,173.6 L865.7,169.8 L866.3,160.7 L867.0,155.9 L867.6,149.5 L868.3,142.8 L868.9,138.4 L869.5,130.6 L870.2,117.5 L870.8,109.6 L871.4,103.9 L872.1,94.1 L872.7,82.0 L873.4,77.8 L874.0,72.1 L874.6,65.5 L875.3,59.9 L875.9,52.8 L876.6,46.4 L877.2,39.7 L877.8,37.9 L878.5,33.1 L879.1,31.7 L879.8,186.5 L880.4,173.6 L881.0,165.6 L881.7,161.3 L882.3,155.7 L883.0,149.4 L883.6,140.1 L884.2,134.8 L884.9,129.9 L885.5,117.7 L886.2,113.2 L886.8,107.8 L887.4,99.5 L888.1,88.6 L888.7,84.7 L889.4,68.3 L890.0,60.5 L890.6,55.7 L891.3,50.8 L891.9,44.1 L892.5,39.9 L893.2,36.4 L893.8,34.2 L894.5,30.6 L895.1,200.6 L895.7,197.2 L896.4,192.4 L897.0,186.9 L897.7,179.8 L898.3,171.6 L898.9,169.3 L899.6,157.6 L900.2,154.1 L900.9,151.1 L901.5,139.9 L902.1,133.4 L902.8,129.5 L903.4,121.3 L904.1,114.5 L904.7,107.7 L905.3,105.4 L906.0,100.3 L906.6,98.4 L907.3,94.3 L907.9,87.5 L908.5,74.0 L909.2,67.8 L909.8,63.9 L910.4,55.0 L911.1,49.2 L911.7,45.8 L912.4,33.7 L913.0,28.1 L913.6,200.4 L914.3,194.7 L914.9,187.4 L915.6,181.6 L916.2,174.1 L916.8,167.9 L917.5,148.1 L918.1,136.8 L918.8,131.7 L919.4,121.3 L920.0,109.6 L920.7,98.2 L921.3,89.8 L922.0,81.1 L922.6,68.6 L923.2,57.5 L923.9,53.4 L924.5,47.8 L925.2,43.0 L925.8,39.6 L926.4,29.6 L927.1,208.1 L927.7,202.1 L928.4,195.1 L929.0,190.8 L929.6,180.0 L930.3,174.4 L930.9,166.4 L931.5,156.6 L932.2,146.9 L932.8,140.1 L933.5,130.6 L934.1,116.0 L934.7,107.0 L935.4,101.4 L936.0,96.2 L936.7,93.6 L937.3,88.0 L937.9,52.9 L938.6,45.3 L939.2,37.6 L939.9,33.8 L940.5,194.1 L941.1,179.1 L941.8,170.1 L942.4,163.3 L943.1,156.9 L943.7,135.7 L944.3,112.9 L945.0,102.3 L945.6,94.3 L946.3,69.1 L946.9,60.7 L947.5,54.1 L948.2,21.8 L948.8,188.8 L949.5,183.9 L950.1,179.5 L950.7,171.6 L951.4,166.4 L952.0,159.5 L952.6,146.0 L953.3,140.6 L953.9,130.9 L954.6,121.9 L955.2,114.1 L955.8,108.0 L956.5,93.5 L957.1,86.4 L957.8,73.4 L958.4,70.6 L959.0,61.8 L959.7,50.8 L960.3,44.9 L961.0,40.0 L961.6,28.7 L962.2,188.7 L962.9,180.5 L963.5,168.7 L964.2,159.9 L964.8,155.6 L965.4,149.6 L966.1,138.4 L966.7,134.4 L967.4,127.6 L968.0,118.5 L968.6,110.7 L969.3,105.4 L969.9,98.4 L970.5,86.4 L971.2,71.3 L971.8,64.7 L972.5,61.4 L973.1,55.0 L973.7,46.3 L974.4,40.0 L975.0,32.1 L975.7,29.7 L976.3,181.5 L976.9,172.1 L977.6,165.6 L978.2,160.1 L978.9,152.3 L979.5,141.6 L980.1,136.7 L980.8,131.6 L981.4,127.2 L982.1,122.1 L982.7,115.7 L983.3,108.3 L984.0,105.5 L984.6,101.6 L985.3,96.0 L985.9,92.0 L986.5,85.3 L987.2,80.8 L987.8,75.8 L988.5,72.5 L989.1,69.0 L989.7,62.5 L990.4,49.4 L991.0,45.4 L991.6,42.3 L992.3,34.0 L992.9,29.2 L993.6,28.2 L994.2,189.1 L994.8,185.6 L995.5,175.7 L996.1,160.6 L996.8,157.9 L997.4,149.8 L998.0,142.5 L998.7,137.0 L999.3,106.3 L1000.0,93.3 L1000.6,88.2 L1001.2,80.8 L1001.9,64.6 L1002.5,57.0 L1003.2,51.6 L1003.8,47.6 L1004.4,43.3 L1005.1,39.2 L1005.7,36.9 L1006.4,32.1 L1007.0,29.5 L1007.6,28.0 L1008.3,176.2 L1008.9,170.9 L1009.6,168.3 L1010.2,165.4 L1010.8,160.8 L1011.5,144.1 L1012.1,139.0 L1012.7,135.6 L1013.4,130.8 L1014.0,111.4 L1014.7,101.3 L1015.3,94.6 L1015.9,80.5 L1016.6,76.9 L1017.2,70.4 L1017.9,65.0 L1018.5,52.3 L1019.1,42.8 L1019.8,36.6 L1020.4,30.5 L1021.1,165.9 L1021.7,160.3 L1022.3,152.5 L1023.0,143.4 L1023.6,135.9 L1024.3,119.6 L1024.9,113.3 L1025.5,105.8 L1026.2,97.2 L1026.8,88.0 L1027.5,81.9 L1028.1,75.5 L1028.7,70.7 L1029.4,64.8 L1030.0,55.8 L1030.6,49.7 L1031.3,46.3 L1031.9,41.2 L1032.6,34.8 L1033.2,29.4 L1033.8,27.5 L1034.5,210.9 L1035.1,198.7 L1035.8,193.8 L1036.4,190.1 L1037.0,186.5 L1037.7,183.1 L1038.3,178.9 L1039.0,174.6 L1039.6,161.6 L1040.2,154.6 L1040.9,146.1 L1041.5,133.2 L1042.2,125.6 L1042.8,118.6 L1043.4,113.6 L1044.1,101.5 L1044.7,97.4 L1045.4,93.9 L1046.0,88.2 L1046.6,76.0 L1047.3,60.5 L1047.9,52.3 L1048.6,40.4 L1049.2,35.5 L1049.8,31.4 L1050.5,28.0 L1051.1,194.4 L1051.7,181.7 L1052.4,171.6 L1053.0,167.9 L1053.7,158.9 L1054.3,145.0 L1054.9,140.7 L1055.6,136.7 L1056.2,131.8 L1056.9,126.1 L1057.5,112.9 L1058.1,110.0 L1058.8,104.8 L1059.4,96.3 L1060.1,83.2 L1060.7,79.6 L1061.3,76.6 L1062.0,66.1 L1062.6,61.7 L1063.3,48.8 L1063.9,39.3 L1064.5,32.2 L1065.2,29.6 L1065.8,198.5 L1066.5,193.8 L1067.1,185.8 L1067.7,171.4 L1068.4,158.0 L1069.0,150.1 L1069.7,136.0 L1070.3,130.4 L1070.9,119.5 L1071.6,107.1 L1072.2,101.8 L1072.8,88.4 L1073.5,75.4 L1074.1,70.5 L1074.8,65.4 L1075.4,58.1 L1076.0,51.0 L1076.7,44.0 L1077.3,40.2 L1078.0,32.9 L1078.6,28.5 L1079.2,207.0 L1079.9,201.5 L1080.5,192.9 L1081.2,179.3 L1081.8,167.6 L1082.4,156.6 L1083.1,149.7 L1083.7,145.0 L1084.4,131.0 L1085.0,125.5 L1085.6,108.5 L1086.3,103.4 L1086.9,98.3 L1087.6,84.4 L1088.2,79.7 L1088.8,72.1 L1089.5,65.4 L1090.1,60.6 L1090.7,53.1 L1091.4,48.7 L1092.0,37.3 L1092.7,34.4 L1093.3,191.3 L1093.9,185.6 L1094.6,172.9 L1095.2,159.0 L1095.9,146.2 L1096.5,142.4 L1097.1,137.1 L1097.8,127.0 L1098.4,122.3 L1099.1,117.8 L1099.7,108.8 L1100.3,102.4 L1101.0,92.4 L1101.6,87.3 L1102.3,80.9 L1102.9,71.5 L1103.5,60.8 L1104.2,56.3 L1104.8,41.2 L1105.5,35.5 L1106.1,29.4 L1106.7,27.8 L1107.4,186.7 L1108.0,177.6 L1108.7,167.5 L1109.3,160.5 L1109.9,152.8 L1110.6,140.9 L1111.2,135.1 L1111.8,130.3 L1112.5,114.7 L1113.1,99.5 L1113.8,89.9 L1114.4,84.9 L1115.0,81.2 L1115.7,65.3 L1116.3,59.7 L1117.0,51.1 L1117.6,42.8 L1118.2,36.9 L1118.9,28.6 L1119.5,209.5 L1120.2,197.6 L1120.8,184.7 L1121.4,179.1 L1122.1,169.6 L1122.7,162.5 L1123.4,157.3 L1124.0,142.4 L1124.6,139.3 L1125.3,127.6 L1125.9,121.0 L1126.6,113.4 L1127.2,104.7 L1127.8,99.9 L1128.5,89.8 L1129.1,85.9 L1129.8,76.3 L1130.4,68.3 L1131.0,61.2 L1131.7,55.2 L1132.3,47.9 L1132.9,31.6 L1133.6,28.9 L1134.2,194.1 L1134.9,188.6 L1135.5,185.3 L1136.1,177.7 L1136.8,165.6 L1137.4,156.3 L1138.1,153.9 L1138.7,147.6 L1139.3,131.5 L1140.0,120.2 L1140.6,117.6 L1141.3,111.2 L1141.9,105.7 L1142.5,94.8 L1143.2,92.3 L1143.8,85.8 L1144.5,73.3 L1145.1,62.3 L1145.7,57.8 L1146.4,51.5 L1147.0,45.9 L1147.7,38.1 L1148.3,31.1 L1148.9,187.8 L1149.6,183.7 L1150.2,176.0 L1150.8,167.9 L1151.5,161.7 L1152.1,148.9 L1152.8,144.7 L1153.4,135.2 L1154.0,122.3 L1154.7,115.3 L1155.3,112.5 L1156.0,102.7 L1156.6,95.2 L1157.2,90.1 L1157.9,83.2 L1158.5,78.0 L1159.2,72.6 L1159.8,62.7 L1160.4,49.9 L1161.1,44.1 L1161.7,38.9 L1162.4,31.6 L1163.0,28.5 L1163.6,193.0 L1164.3,182.3 L1164.9,176.7 L1165.6,172.4 L1166.2,165.1 L1166.8,150.5 L1167.5,137.0 L1168.1,130.9 L1168.8,127.0 L1169.4,122.0 L1170.0,114.7 L1170.7,110.3 L1171.3,102.4 L1171.9,98.3 L1172.6,87.2 L1173.2,76.2 L1173.9,71.3 L1174.5,66.5 L1175.1,60.2 L1175.8,46.7 L1176.4,32.8 L1177.1,28.2 L1177.7,177.7 L1178.3,167.5 L1179.0,160.8 L1179.6,155.7 L1180.3,146.5 L1180.9,137.2 L1181.5,129.3 L1182.2,121.1 L1182.8,112.1 L1183.5,96.6 L1184.1,89.5 L1184.7,83.2 L1185.4,70.9 L1186.0,65.9 L1186.7,50.0 L1187.3,40.8 L1187.9,29.8 L1188.6,27.9 L1189.2,195.5 L1189.9,187.2 L1190.5,180.7 L1191.1,174.5 L1191.8,169.3 L1192.4,165.7 L1193.0,152.0 L1193.7,147.8 L1194.3,140.4 L1195.0,134.7 L1195.6,125.7 L1196.2,119.9 L1196.9,116.7 L1197.5,111.0 L1198.2,103.5 L1198.8,99.2 L1199.4,92.5 L1200.1,85.5 L1200.7,79.2 L1201.4,74.1 L1202.0,59.1 L1202.6,47.7 L1203.3,41.9 L1203.9,39.4 L1204.6,36.3 L1205.2,29.4 L1205.8,27.7 L1206.5,176.4 L1207.1,169.8 L1207.8,165.8 L1208.4,153.1 L1209.0,137.1 L1209.7,124.8 L1210.3,119.5 L1210.9,114.9 L1211.6,110.6 L1212.2,103.6 L1212.9,98.3 L1213.5,92.2 L1214.1,84.7 L1214.8,71.8 L1215.4,66.8 L1216.1,56.6 L1216.7,47.6 L1217.3,42.2 L1218.0,34.6 L1218.6,31.0 L1219.3,28.2 L1219.9,209.1 L1220.5,205.0 L1221.2,199.9 L1221.8,195.1 L1222.5,191.3 L1223.1,172.3 L1223.7,167.0 L1224.4,162.7 L1225.0,149.8 L1225.7,144.5 L1226.3,140.1 L1226.9,133.4 L1227.6,127.9 L1228.2,122.0 L1228.9,120.4 L1229.5,118.0 L1230.1,114.2 L1230.8,103.8 L1231.4,94.5 L1232.0,84.9 L1232.7,81.2 L1233.3,77.5 L1234.0,65.5 L1234.6,54.2 L1235.2,47.5 L1235.9,42.7 L1236.5,30.7 L1237.2,203.3 L1237.8,197.8 L1238.4,185.0 L1239.1,181.7 L1239.7,178.1 L1240.4,172.9 L1241.0,167.9 L1241.6,164.8 L1242.3,161.1 L1242.9,149.0 L1243.6,139.5 L1244.2,132.7 L1244.8,115.1 L1245.5,104.8 L1246.1,96.0 L1246.8,91.6 L1247.4,85.0 L1248.0,76.0 L1248.7,72.0 L1249.3,64.9 L1250.0,60.7 L1250.6,43.0 L1251.2,38.3 L1251.9,34.1 L1252.5,30.4 L1253.1,28.5 L1253.8,204.7 L1254.4,201.3 L1255.1,181.6 L1255.7,174.6 L1256.3,169.0 L1257.0,161.4 L1257.6,152.1 L1258.3,144.5 L1258.9,140.1 L1259.5,134.4 L1260.2,131.1 L1260.8,126.2 L1261.5,121.7 L1262.1,110.5 L1262.7,104.1 L1263.4,98.8 L1264.0,93.7 L1264.7,85.4 L1265.3,77.5 L1265.9,72.8 L1266.6,62.4 L1267.2,54.6 L1267.9,49.7 L1268.5,44.9 L1269.1,39.6 L1269.8,27.7 L1270.4,204.8 L1271.0,200.8 L1271.7,197.4 L1272.3,193.8 L1273.0,188.6 L1273.6,184.3 L1274.2,176.1 L1274.9,170.0 L1275.5,164.9 L1276.2,158.9 L1276.8,154.4 L1277.4,150.6 L1278.1,144.5 L1278.7,139.1 L1279.4,127.3 L1280.0,123.7 L1280.6,111.0 L1281.3,101.8 L1281.9,94.4 L1282.6,87.6 L1283.2,82.1 L1283.8,79.0 L1284.5,68.5 L1285.1,62.0 L1285.8,58.2 L1286.4,53.3 L1287.0,48.3 L1287.7,42.2 L1288.3,29.7 L1289.0,27.9 L1289.6,204.3 L1290.2,198.5 L1290.9,193.2 L1291.5,183.8 L1292.1,176.5 L1292.8,165.8 L1293.4,159.2 L1294.1,154.1 L1294.7,147.6 L1295.3,139.4 L1296.0,131.3 L1296.6,124.9 L1297.3,119.4 L1297.9,106.4 L1298.5,97.8 L1299.2,91.5 L1299.8,84.8 L1300.5,78.4 L1301.1,70.9 L1301.7,65.0 L1302.4,54.1 L1303.0,40.5 L1303.7,33.0 L1304.3,30.3 L1304.9,198.7 L1305.6,193.4 L1306.2,188.1 L1306.9,182.9 L1307.5,175.4 L1308.1,165.9 L1308.8,160.7 L1309.4,151.7 L1310.0,146.1 L1310.7,141.2 L1311.3,136.1 L1312.0,128.0 L1312.6,116.9 L1313.2,111.1 L1313.9,106.3 L1314.5,99.2 L1315.2,91.7 L1315.8,85.1 L1316.4,81.5 L1317.1,76.7 L1317.7,67.9 L1318.4,64.3 L1319.0,57.6 L1319.6,50.4 L1320.3,44.6 L1320.9,39.1 L1321.6,27.6 L1322.2,201.1 L1322.8,193.5 L1323.5,188.5 L1324.1,178.7 L1324.8,169.0 L1325.4,164.2 L1326.0,161.2 L1326.7,157.4 L1327.3,147.1 L1328.0,141.7 L1328.6,134.5 L1329.2,131.4 L1329.9,125.6 L1330.5,116.5 L1331.1,114.4 L1331.8,108.0 L1332.4,103.1 L1333.1,96.5 L1333.7,94.3 L1334.3,84.5 L1335.0,76.1 L1335.6,71.4 L1336.3,65.7 L1336.9,61.7 L1337.5,56.1 L1338.2,50.9 L1338.8,47.0 L1339.5,36.6 L1340.1,33.2 L1340.7,28.3 L1341.4,27.9 L1342.0,206.5 L1342.7,201.6 L1343.3,191.7 L1343.9,181.9 L1344.6,173.5 L1345.2,167.4 L1345.9,164.3 L1346.5,159.0 L1347.1,151.1 L1347.8,142.1 L1348.4,137.7 L1349.1,132.5 L1349.7,119.7 L1350.3,112.8 L1351.0,108.0 L1351.6,104.8 L1352.2,99.2 L1352.9,95.9 L1353.5,83.5 L1354.2,79.6 L1354.8,73.9 L1355.4,69.0 L1356.1,65.0 L1356.7,61.3 L1357.4,54.3 L1358.0,43.6 L1358.6,35.9 L1359.3,31.1 L1359.9,28.4 L1360.6,194.8 L1361.2,188.4 L1361.8,181.8 L1362.5,179.6 L1363.1,175.7 L1363.8,171.1 L1364.4,169.1 L1365.0,158.6 L1365.7,144.6 L1366.3,138.9 L1367.0,134.9 L1367.6,129.2 L1368.2,124.1 L1368.9,118.1 L1369.5,114.4 L1370.1,108.7 L1370.8,105.4 L1371.4,99.2 L1372.1,94.1 L1372.7,89.6 L1373.3,81.2 L1374.0,76.2 L1374.6,67.5 L1375.3,61.5 L1375.9,56.7 L1376.5,49.1 L1377.2,37.9 L1377.8,34.2 L1378.5,29.7 L1379.1,28.8 L1379.7,206.5 L1380.4,197.3 L1381.0,189.5 L1381.7,185.5 L1382.3,180.5 L1382.9,168.3 L1383.6,162.0 L1384.2,151.2 L1384.9,145.2 L1385.5,140.6 L1386.1,135.0 L1386.8,126.9 L1387.4,121.2 L1388.1,115.7 L1388.7,109.3 L1389.3,103.2 L1390.0,98.8 L1390.6,92.5 L1391.2,82.2 L1391.9,74.4 L1392.5,65.3 L1393.2,59.4 L1393.8,52.8 L1394.4,45.9 L1395.1,41.5 L1395.7,31.4 L1396.4,28.8 L1397.0,199.7 L1397.6,188.8 L1398.3,183.8 L1398.9,181.3 L1399.6,171.9 L1400.2,168.3 L1400.8,165.9 L1401.5,160.1 L1402.1,144.8 L1402.8,139.9 L1403.4,134.7 L1404.0,130.0 L1404.7,125.2 L1405.3,117.1 L1406.0,110.6 L1406.6,108.2 L1407.2,101.0 L1407.9,96.1 L1408.5,92.8 L1409.2,85.2 L1409.8,79.1 L1410.4,75.0 L1411.1,69.4 L1411.7,61.0 L1412.3,59.3 L1413.0,57.3 L1413.6,53.0 L1414.3,46.4 L1414.9,42.8 L1415.5,39.7 L1416.2,36.9 L1416.8,29.7 L1417.5,203.3 L1418.1,201.2 L1418.7,199.4 L1419.4,193.6 L1420.0,188.6 L1420.7,182.3 L1421.3,171.5 L1421.9,163.6 L1422.6,158.1 L1423.2,152.1 L1423.9,148.8 L1424.5,141.9 L1425.1,134.7 L1425.8,125.5 L1426.4,117.6 L1427.1,112.2 L1427.7,107.6 L1428.3,97.5 L1429.0,92.1 L1429.6,89.5 L1430.2,68.5 L1430.9,64.5 L1431.5,60.0 L1432.2,54.0 L1432.8,46.0 L1433.4,38.5 L1434.1,34.4 L1434.7,29.5 L1435.4,27.4 L1436.0,206.1 L1436.6,198.9 L1437.3,192.0 L1437.9,183.9 L1438.6,179.0 L1439.2,173.2 L1439.8,170.4 L1440.5,165.2 L1441.1,158.3 L1441.8,152.8 L1442.4,147.7 L1443.0,142.1 L1443.7,138.5 L1444.3,132.8 L1445.0,129.6 L1445.6,125.2 L1446.2,121.2 L1446.9,108.7 L1447.5,104.4 L1448.2,98.2 L1448.8,91.6 L1449.4,89.1 L1450.1,86.0 L1450.7,84.1 L1451.3,80.6 L1452.0,71.9 L1452.6,66.1 L1453.3,62.9 L1453.9,57.9 L1454.5,49.2 L1455.2,42.1 L1455.8,38.4 L1456.5,34.3 L1457.1,30.4 L1457.7,28.8 L1458.4,201.2 L1459.0,191.1 L1459.7,185.0 L1460.3,179.2 L1460.9,173.2 L1461.6,160.5 L1462.2,154.6 L1462.9,137.1 L1463.5,135.4 L1464.1,126.2 L1464.8,122.9 L1465.4,120.5 L1466.1,113.0 L1466.7,110.6 L1467.3,105.7 L1468.0,101.6 L1468.6,92.5 L1469.3,86.5 L1469.9,83.1 L1470.5,77.7 L1471.2,68.9 L1471.8,62.3 L1472.4,57.8 L1473.1,47.1 L1473.7,37.9 L1474.4,35.2 L1475.0,200.2 L1475.6,194.2 L1476.3,189.0 L1476.9,184.1 L1477.6,175.3 L1478.2,171.7 L1478.8,164.7 L1479.5,156.9 L1480.1,153.2 L1480.8,147.6 L1481.4,143.0 L1482.0,139.0 L1482.7,132.4 L1483.3,127.6 L1484.0,121.3 L1484.6,118.1 L1485.2,113.1 L1485.9,105.4 L1486.5,100.8 L1487.2,92.2 L1487.8,87.6 L1488.4,82.8 L1489.1,75.8 L1489.7,68.3 L1490.3,64.0 L1491.0,58.5 L1491.6,51.3 L1492.3,48.3 L1492.9,38.3 L1493.5,29.7 L1494.2,27.6 L1494.8,207.9 L1495.5,200.4 L1496.1,192.1 L1496.7,185.9 L1497.4,181.1 L1498.0,174.4 L1498.7,167.3 L1499.3,164.0 L1499.9,151.1 L1500.6,145.3 L1501.2,137.9 L1501.9,132.9 L1502.5,127.6 L1503.1,115.1 L1503.8,101.7 L1504.4,95.9 L1505.1,90.7 L1505.7,84.0 L1506.3,80.0 L1507.0,75.4 L1507.6,71.9 L1508.3,62.9 L1508.9,58.5 L1509.5,55.7 L1510.2,48.3 L1510.8,44.0 L1511.4,39.9 L1512.1,34.6 L1512.7,28.9 L1513.4,203.6 L1514.0,198.9 L1514.6,192.5 L1515.3,184.1 L1515.9,177.3 L1516.6,171.1 L1517.2,165.1 L1517.8,159.4 L1518.5,153.6 L1519.1,144.4 L1519.8,139.6 L1520.4,132.2 L1521.0,120.7 L1521.7,116.0 L1522.3,109.6 L1523.0,101.4 L1523.6,96.0 L1524.2,87.8 L1524.9,82.7 L1525.5,74.7 L1526.2,71.3 L1526.8,66.9 L1527.4,59.9 L1528.1,55.2 L1528.7,50.9 L1529.4,48.0 L1530.0,42.2 L1530.6,39.8 L1531.3,35.5 L1531.9,28.0 L1532.5,208.0 L1533.2,203.3 L1533.8,196.1 L1534.5,189.4 L1535.1,181.7 L1535.7,176.0 L1536.4,171.6 L1537.0,166.2 L1537.7,162.1 L1538.3,157.0 L1538.9,151.4 L1539.6,144.4 L1540.2,141.1 L1540.9,136.5 L1541.5,130.1 L1542.1,123.0 L1542.8,120.0 L1543.4,117.3 L1544.1,113.8 L1544.7,107.4 L1545.3,104.1 L1546.0,100.0 L1546.6,95.8 L1547.3,85.3 L1547.9,76.6 L1548.5,70.7 L1549.2,66.3 L1549.8,61.5 L1550.4,56.7 L1551.1,49.4 L1551.7,42.6 L1552.4,38.6 L1553.0,31.8 L1553.6,30.9 L1554.3,197.2 L1554.9,190.4 L1555.6,185.0 L1556.2,182.2 L1556.8,177.9 L1557.5,174.0 L1558.1,170.3 L1558.8,166.8 L1559.4,162.3 L1560.0,157.0 L1560.7,140.5 L1561.3,134.2 L1562.0,128.0 L1562.6,120.3 L1563.2,108.6 L1563.9,102.9 L1564.5,94.8 L1565.2,90.3 L1565.8,87.6 L1566.4,84.4 L1567.1,76.3 L1567.7,72.1 L1568.4,66.9 L1569.0,63.7 L1569.6,60.3 L1570.3,55.5 L1570.9,47.1 L1571.5,41.0 L1572.2,38.2 L1572.8,31.8 L1573.5,29.5 L1574.1,208.9 L1574.7,200.0 L1575.4,187.5 L1576.0,175.4 L1576.7,167.8 L1577.3,161.4 L1577.9,156.6 L1578.6,148.3 L1579.2,138.2 L1579.9,133.3 L1580.5,130.2 L1581.1,120.8 L1581.8,113.6 L1582.4,104.1 L1583.1,99.0 L1583.7,92.8 L1584.3,84.3 L1585.0,78.1 L1585.6,74.4 L1586.3,69.0 L1586.9,63.8 L1587.5,55.8 L1588.2,50.5 L1588.8,45.3 L1589.5,38.7 L1590.1,194.5 L1590.7,189.4 L1591.4,180.9 L1592.0,170.3 L1592.6,158.2 L1593.3,149.7 L1593.9,141.9 L1594.6,137.0 L1595.2,127.6 L1595.8,113.9 L1596.5,108.4 L1597.1,95.6 L1597.8,88.1 L1598.4,81.4 L1599.0,69.6 L1599.7,66.7" fill="none" stroke="#E8A844" stroke-width="1.6"/>
+<line x1="0" x2="1600" y1="298" y2="298" stroke="#F5F1EA" stroke-width="2" stroke-dasharray="10 10"/>
+<text x="1600" y="332" text-anchor="end" fill="#F5F1EA" font-size="24">fresh start: 39k</text>
+<line x1="0" x2="1600" y1="380" y2="380" stroke="#4A443C" stroke-width="2"/>
+<text x="0" y="420" fill="#6F695F" font-size="22">step 1</text><text x="1600" y="420" text-anchor="end" fill="#6F695F" font-size="22">step 10,010</text></svg>
+    </div>
+    <div class="quad4">
+      <div data-a="rise"><div class="n">121k</div><div class="l">tokens re-sent on an average step</div></div>
+      <div data-a="rise"><div class="n">74</div><div class="l">times compacted</div></div>
+      <div data-a="rise"><div class="n">$458</div><div class="l">for the session</div></div>
+      <div data-a="rise"><div class="n">52%</div><div class="l">of it re-reading</div></div>
+    </div>
+  </div>
+  <div class="source">One Claude Code session on Opus 5.5, last 30 days, at API prices.</div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">Leak three: the context that keeps growing. This is real data, my longest session last month, ten thousand steps. Every point is the size of the context on one step. It starts at 39,000, climbs with every step, and when it gets close to the limit Claude Code compacts it, which means it summarizes the old chat and keeps going. Then it climbs again. It did that 74 times. The average step re-sent 121,000 tokens, three times the fresh start. The session cost 458 dollars, and more than half of that was re-reading.</aside>
+</section>
+
+<!-- 22 LEAK 3 CACHING -->
+<section class="slide dark">
+  <div class="pad">
+    <div class="eyebrow" data-a="rise">Leak 3 &middot; How caching works</div>
+    <h2 class="m" data-a="rise">Caching makes re-reading cheap. Not free.</h2>
+    <div class="cache">
+      <div class="r" data-a="rise"><span class="k">First step</span><span>The start of the context is written to the cache</span><span class="v">$5&ndash;8</span></div>
+      <div class="r" data-a="rise"><span class="k">Every step after</span><span>The unchanged part is re-read from the cache</span><span class="v g">$0.20</span></div>
+      <div class="r" data-a="rise"><span class="k">After a long gap</span><span>The cache expired. Write it all again</span><span class="v">$5&ndash;8</span></div>
+    </div>
+    <div class="math" data-a="rise">121,000 tokens &times; $0.20 per million = <b>2.4&cent; a step</b> &times; 10,010 steps = <b class="g">$242</b></div>
+    <div class="kicker" data-a="rise" style="margin-top:34px">Anthropic: cache reads &ldquo;make up the majority of agentic and coding work costs.&rdquo; Mine: 30% of the bill, $3,458 in 30 days.</div>
+  </div>
+  <div class="source">Opus 5.5, dollars per million tokens: cache write $5 (5-minute life) or $8 (1-hour), cache read $0.20. anthropic.com/claude-opus-5-5, September 22, 2026.</div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">So why isn't that a disaster? Caching. On the first step, the start of the context gets written into a cache. On every step after, the part that hasn't changed is re-read from the cache at a twentieth of the normal price: 20 cents per million on Opus instead of 4 dollars. If there's a long gap and the cache expires, you write it all again. Cheap per token, but you pay it on every step, for the whole context. 121,000 tokens times 20 cents per million is 2.4 cents a step. Times ten thousand steps is 242 dollars, and the measured number was 238. That's why Anthropic said, when they launched Opus 5.5, that cache reads make up the majority of agentic and coding costs. For me, it's 30 percent of the whole bill.</aside>
+</section>
+
+<!-- 23 FIX 3 -->
+<section class="slide dark">
+  <div class="pad">
+    <div class="eyebrow" data-a="rise">Fix 3 &middot; Start fresh, carry one page</div>
+    <h2 class="m" data-a="rise">Reset the context. Keep what matters.</h2>
+    <div class="two">
+      <div data-a="rise">
+        <h3>Harness design paper &middot; March 2026</h3>
+        <p>Compaction squeezes the old chat into a summary and keeps going. But it &ldquo;doesn't give the agent a clean slate.&rdquo;</p>
+        <p><b>A reset starts clean.</b> A handoff file carries the state to the next agent.</p>
+      </div>
+      <div data-a="rise">
+        <h3>Agent memory paper &middot; November 2026</h3>
+        <p><b>Dreaming:</b> an offline pass reads past sessions and builds a wiki the next agent can use.</p>
+        <p>Dreaming over 128 sessions instead of 2: <b class="g">13% &rarr; 48%</b> on 25 hard questions.</p>
+        <p>Search plus wiki: <b class="g">61%</b> vs 53% for search alone, and <b>about 20,000 fewer tokens</b> per question.</p>
+      </div>
+    </div>
+    <div class="row-end">
+      <div class="me" data-a="rise">Me: <b>758</b> handoff notes, under 60 lines each.</div>
+      <div class="steal" data-a="rise" style="margin-top:0"><b>Take it</b>/handoff</div>
+    </div>
+  </div>
+  <div class="source">Anthropic, &ldquo;Harness design for long-running application development,&rdquo; March 24, 2026. Anthropic, &ldquo;The components of agent memory,&rdquo; November 6, 2026.</div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">The fix comes from two Anthropic papers. First, the harness design paper from March. They compared compaction, summarizing the old chat in place, with a full reset. Compaction keeps continuity, but it doesn't give the agent a clean slate. A reset starts fresh, and a handoff file carries what the next agent needs. Second, the agent memory paper from November. They call it dreaming: an offline pass that reads past sessions and turns them into a wiki. When they scaled dreaming from 2 sessions to 128, scores on 25 hard questions went from 13 percent to 48. And search plus the wiki beat search alone, 61 to 53, while using about 20,000 fewer tokens per question. Cheaper and better at the same time. I do the simple version: when a session gets long, it writes a one-page handoff and a fresh session starts from it. 758 of those so far. In the kit it's one command: slash handoff.</aside>
+</section>
+
+<!-- 24 LEAK 4 HARNESS -->
+<section class="slide dark">
+  <div class="pad">
+    <div class="eyebrow" data-a="rise">Leak 4 &middot; Work nobody checked</div>
+    <h2 class="m" data-a="rise">Don't let the builder grade its own work.</h2>
+    <div class="flow3" data-a="rise">
+      <div class="node"><b>Planner</b>Turns a 1&ndash;4 sentence prompt into a full spec</div>
+      <div class="arr">&rarr;</div>
+      <div class="node"><b>Generator</b>Builds one feature at a time</div>
+      <div class="arr">&#8644;</div>
+      <div class="node g"><b>Evaluator</b>Clicks through the running app in a real browser and grades it</div>
+    </div>
+    <div class="pts" style="margin-top:40px">
+      <div data-a="rise"><b>Why separate:</b> agents grading their own work end up &ldquo;confidently praising the work,&rdquo; even when it's obviously mediocre.</div>
+      <div data-a="rise"><b>The theory:</b> making a separate evaluator skeptical &ldquo;turns out to be far more tractable than making a generator critical of its own work.&rdquo;</div>
+      <div data-a="rise"><b>Sprint contracts:</b> before any code, builder and evaluator agree on what &ldquo;done&rdquo; means. One sprint had 27 criteria, each pass or fail.</div>
+    </div>
+  </div>
+  <div class="source">Anthropic, &ldquo;Harness design for long-running application development,&rdquo; March 24, 2026.</div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">Leak four: work nobody checked. Back to the March harness paper. They split the job three ways. A planner turns a one-line prompt into a full spec. A generator builds one feature at a time. And an evaluator opens the running app in a real browser, clicks through it, and grades it. Why a separate evaluator? Because when you ask an agent to grade its own work, it confidently praises it, even when it's obviously mediocre. Their finding: it's far easier to make a separate checker skeptical than to make a builder critical of itself. And before any code, the builder and the evaluator agree on a contract: what done means and how it gets tested. One sprint had 27 criteria, each pass or fail.</aside>
+</section>
+
+<!-- 25 LEAK 4 WHAT IT COST -->
+<section class="slide dark">
+  <div class="pad">
+    <div class="eyebrow" data-a="rise">Leak 4 &middot; What it cost</div>
+    <h2 class="m" data-a="rise">Pay to check. Don't pay to build twice.</h2>
+    <div class="ptab res" data-a="rise">
+      <div class="hd"><span>Setup</span><span>Time</span><span>Cost</span><span>Result</span></div>
+      <div class="bad"><span>One agent, checks itself</span><span>20 min</span><span>$9</span><span>The game didn't work</span></div>
+      <div><span>Planner, builder, evaluator</span><span>6 hr</span><span>$200</span><span>Playable</span></div>
+      <div class="top"><span>Version 2, newer model</span><span>3 hr 50 min</span><span>$124.70</span><span>Evaluator: $10.39 of it, 8%</span></div>
+    </div>
+    <div class="kicker" data-a="rise" style="margin-top:40px">&ldquo;It is worth the cost when the task sits beyond what the current model does reliably solo.&rdquo;</div>
+    <div class="steal" data-a="rise" style="margin-top:28px"><b>Take it</b>.claude/agents/reviewer.md</div>
+  </div>
+  <div class="source">Anthropic, &ldquo;Harness design for long-running application development,&rdquo; March 24, 2026. Version 2 built a different app, a browser music studio.</div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">Here's what it cost. One agent checking its own work: 20 minutes, 9 dollars, and the game didn't work. The full team: 6 hours, 200 dollars, and it was playable. That's not a saving, that's twenty times more. But the 9 dollars bought nothing. Then they ran version 2 on a newer model, which could build for two hours straight without the step-by-step structure. 124 dollars, and the evaluator was only 10 dollars of it, 8 percent, and it still caught real gaps. Their rule: the evaluator is worth paying for when the task is beyond what the model does reliably on its own. The cheapest build is the one you don't do twice. The kit has a reviewer agent on a different model that only says pass when it saw it work.</aside>
+</section>
+
+<!-- 26 SCORECARD -->
+<section class="slide dark">
+  <div class="pad">
+    <div class="eyebrow" data-a="rise">Honest scorecard</div>
+    <h2 data-a="rise">What Big Dog really runs today.</h2>
+    <div class="score">
+      <div>
+        <div class="srow" data-a="rise" data-gap=".12">A limit that can't forget <i class="st live">LIVE</i></div>
+        <div class="srow" data-a="rise" data-gap=".12">Scripts do the waiting <i class="st live">LIVE</i></div>
+        <div class="srow" data-a="rise" data-gap=".12">Handoff notes <i class="st live">LIVE</i></div>
+        <div class="srow" data-a="rise" data-gap=".12">A different AI inspects <i class="st live">LIVE</i></div>
+        <div class="srow" data-a="rise" data-gap=".12">Three strikes on retries <i class="st half">HALF</i></div>
+      </div>
+      <div>
+        <div class="srow" data-a="rise" data-gap=".12">Cheap models do the reading <i class="st half">HALF</i></div>
+        <div class="srow" data-a="rise" data-gap=".12">Fable plans, Opus builds <i class="st paper">ON PAPER</i></div>
+        <div class="srow" data-a="rise" data-gap=".12">Memory that cleans itself up <i class="st paper">FIXING</i></div>
+        <div class="srow" data-a="rise" data-gap=".12">Money check every week <i class="st paper">NEW</i></div>
+        <div class="srow" data-a="rise">Hook that blocks waiting <i class="st paper">NEW</i></div>
+      </div>
+    </div>
+  </div>
+  <div class="source">Big Dog self-audit against this talk, December 5, 2026.</div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">The honest version. Four of these run in Big Dog every day: the limit, scripts that wait, handoff notes, a different AI inspecting. Three strikes is live on the job that ran away, not on every job yet. Cheap models doing the reading is half done: you saw it, Haiku did 6 dollars of work last month. Fable plans, Opus builds is a written rule, not enforced yet. My memory finds things great, but it doesn't clean up after itself yet: it's found 267 contradictions and resolved none. We're fixing that right now. And the money check and the waiting hook are new. I built them for this talk. I'm not done either.</aside>
+</section>
+
+<!-- 27 MONEY CHECK -->
+<section class="slide dark">
+  <div class="pad">
+    <div class="eyebrow" data-a="rise">Back to September &middot; How would you know?</div>
+    <h2 class="m" data-a="rise">One command. Your whole month.</h2>
+    <div class="code term" data-a="rise" style="margin-top:40px"><span class="p">$</span> python3 where_did_my_money_go.py
+Last 30 days, 26,020 sessions, at API prices
+Total                              <span class="r">$11,441</span>
+Re-reading old conversation        <span class="r">$3,458</span>   30%
+Chats past 150k tokens               645
+Times an agent sat and waited    <span class="r">4,036</span></div>
+    <div class="steal" data-a="rise" style="margin-top:44px"><b>Take it</b>where_did_my_money_go.py</div>
+  </div>
+  <div class="source">My own machine, December 2026. Reads Claude Code's local history. Nothing leaves your computer.</div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">Back to September. The real problem wasn't the job. It was that I didn't know. Three weeks, and I didn't know. So I built one command. It reads the history Claude Code already keeps on your laptop and tells you where the money went. This is mine. 11,441 dollars at API prices in 30 days. 30 percent of it re-reading old context. 645 sessions that grew past 150,000 tokens. And 4,036 times an agent sat there waiting. Nothing leaves your computer. No API key. Two minutes.</aside>
+</section>
+
+<!-- 28 TONIGHT -->
+<section class="slide dark">
+  <div class="pad">
+    <div class="eyebrow" data-a="rise">Do this tonight</div>
+    <h2 data-a="rise">Ten minutes. Free.</h2>
+    <div class="repo" style="margin-top:30px">
+      <div class="tonight">
+        <div data-a="rise" data-gap=".14"><p style="margin:0">Find your runaway job.<span>python3 where_did_my_money_go.py</span></p><i>2 min</i></div>
+        <div data-a="rise" data-gap=".14"><p style="margin:0">Stop paying to wait.<span>hooks/no_waiting.py</span></p><i>2 min</i></div>
+        <div data-a="rise" data-gap=".14"><p style="margin:0">Hire a cheap scout and a real inspector.<span>.claude/agents/</span></p><i>1 min</i></div>
+        <div data-a="rise" data-gap=".14"><p style="margin:0">Add the shift change.<span>.claude/commands/handoff.md</span></p><i>1 min</i></div>
+        <div data-a="rise"><p style="margin:0">A limit and three strikes on every job.<span>spend_guard.py &middot; three_strikes.py</span></p><i>5 min</i></div>
+      </div>
+      <div data-a="pop" data-at="1.0"><div class="qr"><img src="media/repo-qr.svg" alt="QR code"></div><div class="qr-url"><b>Scan me</b>github.com/colliercoder/<br>agents-longer-for-less</div></div>
+    </div>
+  </div>
+  <div class="source">Free, MIT license. Every source from this talk is linked in the README.</div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">So here's what to do tonight. Ten minutes. One: run the money check. Find your runaway job before it finds you. Two: drop in the hook that stops paying to wait. Three: copy in the scout and the inspector. Four: add the shift change, slash handoff. Five: put a limit and three strikes on any job that runs without you. All of it is in one free repo. Scan it now. Every source from this talk is in the README.</aside>
+</section>
+
+<!-- 29 CLOSE -->
+<section class="slide dark">
+  <div class="film door" data-a="film"><img src="media/dog-door.jpg" alt=""></div>
+  <div class="close-copy">
+    <h1 data-a="blur">Smart where it counts.</h1>
+    <h1 data-a="blur" data-gap=".5">Cheap everywhere else.</h1>
+    <h1 class="gold" data-a="blur" data-gap=".7">Asleep when there's<br>nothing to do.</h1>
+    <div class="thanks" data-a="rise">Thanks. Questions?<span>github.com/colliercoder/agents-longer-for-less</span></div>
+  </div>
+  <div class="brandmark">BIG DOG</div>
+  <aside class="notes">That's it. Smart where it counts. Cheap everywhere else. Asleep when there's nothing to do. Thanks. Questions?</aside>
+</section>
+</div>
+<div id="notes"></div>
+<div id="web" aria-label="Deck controls">
+  <div class="hint"><b>Tap</b> or <b>swipe</b> to move through the talk. Turn your phone sideways for full size.</div>
+  <div class="chrome"><span id="web-n">1 / 29</span><a href="Big-Dog-Agents-Longer-For-Less.pdf" download>PDF</a><a class="kit" href="https://github.com/colliercoder/agents-longer-for-less" target="_blank" rel="noopener">Get the free kit</a></div>
+  <div class="bar"></div>
+</div>
+<script>
+/* measured eases (motionmaxxing), restrained to the Big Dog keynote set: soft landings, no bounce */
+const expoOut=k=>{const d=1-Math.exp(-k);return t=>(1-Math.exp(-k*t))/d};
+const smoothP=p=>t=>{const a=Math.pow(t,p),b=Math.pow(1-t,p);return a/(a+b)};
+const guard=f=>t=>(t<=0?0:t>=1?1:f(t));
+const EZ={softLand:guard(expoOut(3.41)),softInOut:guard(smoothP(1.42)),calm:guard(expoOut(2.4))};
+const $=(s,r)=>[...(r||document).querySelectorAll(s)],$1=(s,r)=>(r||document).querySelector(s);
+const S=$('.slide'),stage=$1('#stage'),N=$1('#notes'),q=new URLSearchParams(location.search);
+const PRINT=!!q.get('print'),TQ=q.get('t');
+
+function words(el){const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p))f.append(' ');else{const w=document.createElement('span');w.className='w';w.textContent=p;f.append(w)}});c.replaceWith(f)}else if(c.nodeName!=='BR'&&c.nodeName!=='I')walk(c)})};walk(el);return $('.w',el)}
+function fmt(x,dec,sep){let s=x.toFixed(dec);if(sep)s=s.replace(/\B(?=(\d{3})+(?!\d))/g,',');return s}
+function counter(tl,el,at,dur=1.4){const to=parseFloat(el.dataset.to),dec=+(el.dataset.dec||0),sep=!!el.dataset.sep;
+  const o={_v:0,get v(){return this._v},set v(x){this._v=x;el.textContent=fmt(x,dec,sep)}};tl.fromTo(o,{v:0},{v:to,duration:dur,ease:EZ.softLand},at)}
+function setter(tl,fn,at){const o={_v:0,get v(){return this._v},set v(x){this._v=x;fn(x>=1)}};tl.fromTo(o,{v:0},{v:1,duration:.001},at)}
+
+/* one motion vocabulary, taken from the Big Dog OS / mining decks:
+   rise 24px + fade, blur-to-sharp titles, tabular count-ups, word-by-word quote ink with a gold underline,
+   cards that pop in with status badges, slow film push. 600-1200ms, ease-out, ~250ms stagger. */
+const FX={
+  rise:(tl,el,at)=>tl.from(el,{y:26,opacity:0,duration:.8,ease:EZ.softLand},at),
+  blur:(tl,el,at)=>tl.from(el,{opacity:0,filter:'blur(26px)',scale:1.025,transformOrigin:'left center',duration:1.25,ease:EZ.softLand},at),
+  pop:(tl,el,at)=>tl.from(el,{opacity:0,y:34,scale:.95,duration:.75,ease:EZ.softLand},at),
+  count:(tl,el,at)=>{const host=el.closest('.stat');if(host)tl.from(host,{opacity:0,y:30,duration:.7,ease:EZ.softLand},at);counter(tl,el,at)},
+  bar:(tl,el,at)=>tl.from(el,{width:0,duration:1.3,ease:EZ.softLand},at),
+  line:(tl,el,at)=>tl.from(el,{scaleX:0,duration:.8,ease:EZ.softInOut},at),
+  flip:(tl,el,at)=>{setter(tl,on=>{el.classList.toggle('pass',on);el.textContent=on?'PASS':'FAIL'},at);tl.fromTo(el,{scale:1.18},{scale:1,duration:.5,ease:EZ.softLand,immediateRender:false},at)},
+  ink:(tl,el,at)=>{const ws=words(el),light=el.closest('.light');tl.from(el,{opacity:0,duration:.3},at);tl.fromTo(ws,{color:light?'#CFC7BA':'#3E3A34'},{color:light?'#141210':'#F5F1EA',duration:.4,stagger:.085,ease:'none'},at+.1);return ws.length*.085},
+  art:(tl,el,at)=>{tl.from(el,{opacity:0,duration:1.6,ease:EZ.calm},0);tl.fromTo(el,{scale:1.0},{scale:1.06,duration:18,ease:'none',transformOrigin:'70% 40%'},0)},
+  film:(tl,el,at)=>{tl.from(el,{opacity:0,duration:1.4,ease:EZ.calm},0);tl.fromTo($('img,video',el),{scale:1.0},{scale:1.05,duration:18,ease:'none'},0)}
+};
+function build(){S.forEach(s=>{const tl=gsap.timeline({paused:true});let t=.3;
+  $('[data-a]',s).forEach(el=>{const a=el.dataset.a;if(a==='art'||a==='film'){FX[a](tl,el,0);return}
+    const at=el.dataset.at!==undefined?+el.dataset.at:t;const extra=FX[a](tl,el,at);
+    const gap=el.dataset.gap!==undefined?+el.dataset.gap:.3;t=Math.max(t,at+gap+(typeof extra==='number'&&a==='ink'?extra:0))});
+  s._tl=tl})}
+
+let cur=-1;
+function vids(s,play){$('video',s).forEach(v=>{if(play){try{v.currentTime=0;v.play().catch(()=>{})}catch(e){}}else v.pause()})}
+function enter(s){s._tl.restart();vids(s,true)}
+function leave(s){s._tl.pause(0);vids(s,false)}
+function show(n){const a=S[n].querySelector('.notes');N.textContent=a?a.textContent:'';webShow(n);history.replaceState(null,'',location.search+'#'+(n+1))}
+function go(n){n=Math.max(0,Math.min(S.length-1,n));if(n===cur)return;const prev=cur>=0?S[cur]:null;cur=n;const s=S[n];
+  s.classList.add('on');gsap.fromTo(s,{opacity:0},{opacity:1,duration:.45,ease:'none',onComplete:()=>{if(prev&&prev!==S[cur]){prev.classList.remove('on');leave(prev)}gsap.set(s,{clearProps:'opacity'})}});
+  s.style.zIndex=2;if(prev)prev.style.zIndex=1;show(n);enter(s)}
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${-960*k}px,${-540*k}px) scale(${k})`}
+
+document.fonts.ready.then(()=>{
+  if(PRINT)document.body.classList.add('print');
+  build();
+  if(PRINT){S.forEach(s=>s._tl.progress(1));document.body.dataset.ready=1;return}
+  addEventListener('resize',fit);fit();
+  const start=(parseInt(q.get('s')||location.hash.slice(1))||1)-1;
+  if(TQ!==null){document.body.classList.add('frozen');S.forEach((s,i)=>s.classList.toggle('on',i===start));cur=start;S[start]._tl.pause(parseFloat(TQ));document.body.dataset.ready=1;return}
+  go(start);
+  addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key))go(cur+1);else if(['ArrowLeft','PageUp','Backspace'].includes(e.key))go(cur-1);else if(e.key==='n'||e.key==='N')document.body.classList.toggle('shownotes');else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);else if(e.key==='r'||e.key==='R'){leave(S[cur]);enter(S[cur])}});
+  /* web copy: swipe on phones; a swipe swallows the click that follows it */
+  let tx=null,ty=null,swiped=0;
+  addEventListener('touchstart',e=>{const t=e.changedTouches[0];tx=t.clientX;ty=t.clientY},{passive:true});
+  addEventListener('touchend',e=>{if(tx===null)return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;tx=null;
+    if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2){swiped=Date.now();go(cur+(dx<0?1:-1))}},{passive:true});
+  addEventListener('click',e=>{if(e.target.closest('#notes,#web a'))return;if(Date.now()-swiped<600)return;go(cur+(e.clientX>innerWidth/3?1:-1))});
+  document.body.dataset.ready=1;
+});
+/* web copy only: progress bar, counter, chrome that wakes on movement and sleeps after 2.6s */
+const WEB=$1('#web'),WEBN=$1('#web-n'),WEBBAR=$1('#web .bar');let webT;
+function webWake(){WEB.classList.add('awake');clearTimeout(webT);webT=setTimeout(()=>WEB.classList.remove('awake'),2600)}
+function webShow(n){WEBN.textContent=(n+1)+' / '+S.length;WEBBAR.style.width=((n+1)/S.length*100)+'%';webWake();
+  const h=$1('#web .hint');if(n>1&&h)h.style.opacity=0}
+['mousemove','touchstart','keydown'].forEach(ev=>addEventListener(ev,webWake,{passive:true}));
+</script>
+</body>
+</html>
