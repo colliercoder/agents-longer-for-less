@@ -22,7 +22,7 @@ python3 where_did_my_money_go.py --days 7
 It reads the history Claude Code already keeps on your computer (`~/.claude/projects`) and tells you:
 
 - what your usage would cost at API prices, and which model ate it
-- how much went to the AI re-reading old chat (for me: 49%)
+- how much went to the AI re-reading old chat (for me: 30%)
 - your 5 most expensive sessions (your runaway job is usually here)
 - how many chats grew too big, and how often an agent sat and waited
 

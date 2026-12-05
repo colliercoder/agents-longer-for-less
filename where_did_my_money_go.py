@@ -34,7 +34,14 @@ PRICES = {
     "sonnet": (2.00, 10.00),
     "haiku": (0.10, 0.50),
 }
-READ_AGAIN = 0.10   # re-reading cached context costs 10% of the input price
+# Dollars per million tokens to re-read saved (cached) context. Each model
+# has its own rate: Opus 5.5 and Sonnet 5.5 charge 5% of input, Fable 2.5%.
+READ_AGAIN = {
+    "fable": 0.20,
+    "opus": 0.20,
+    "sonnet": 0.10,
+    "haiku": 0.01,
+}
 WRITE_5M = 1.25     # saving context for 5 minutes costs 125%
 WRITE_1H = 2.00     # saving context for 1 hour costs 200%
 TOO_BIG = 150_000   # a session this big should have written a handoff note
@@ -71,7 +78,7 @@ def turn_cost(fam: str, u: dict) -> tuple[float, float]:
     w5m = cc.get("ephemeral_5m_input_tokens", 0) or 0
     if not cc:
         w5m = u.get("cache_creation_input_tokens", 0) or 0
-    reread = (u.get("cache_read_input_tokens", 0) or 0) * pin * READ_AGAIN / 1e6
+    reread = (u.get("cache_read_input_tokens", 0) or 0) * READ_AGAIN[fam] / 1e6
     total = (
         (u.get("input_tokens", 0) or 0) * pin
         + w5m * pin * WRITE_5M

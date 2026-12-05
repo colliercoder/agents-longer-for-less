@@ -21,9 +21,19 @@ def write_session(root, name, rows):
 
 def test_prices_and_rereads():
     total, reread = w.turn_cost("opus", {"cache_read_input_tokens": 1_000_000, "output_tokens": 0})
-    assert round(reread, 2) == 0.40 and round(total, 2) == 0.40
+    assert round(reread, 2) == 0.20 and round(total, 2) == 0.20
     total, _ = w.turn_cost("haiku", {"input_tokens": 1_000_000, "output_tokens": 1_000_000})
     assert round(total, 2) == 0.60
+
+
+def test_rereads_use_each_models_own_cache_price():
+    # Anthropic list prices per million cached tokens read: Opus 5.5 $0.20,
+    # Sonnet 5.5 $0.10, Haiku 5.5 $0.01, Fable 5.2 $0.20. Not a flat 10%.
+    expect = {"opus": 0.20, "sonnet": 0.10, "haiku": 0.01, "fable": 0.20}
+    for fam, dollars in expect.items():
+        total, reread = w.turn_cost(fam, {"cache_read_input_tokens": 1_000_000})
+        assert round(reread, 3) == dollars, fam
+        assert round(total, 3) == dollars, fam
 
 
 def test_scan_finds_big_session_cold_restart_and_waiting(tmp_path):
