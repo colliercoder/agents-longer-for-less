@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Never pay a model to wait.
+r"""Never pay a model to wait.
 
 A script watches something (a pull request, a CI run, a file). The model sleeps.
 When the thing changes, the script wakes the model once.

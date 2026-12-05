@@ -1,0 +1,44 @@
+import json, sys, time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import where_did_my_money_go as w
+
+
+def turn(i, ts, model="claude-opus-5-5", read=0, write=0, out=1000, cmd=None):
+    content = [{"type": "tool_use", "name": "Bash", "input": {"command": cmd}}] if cmd else []
+    return {"timestamp": ts, "requestId": f"r{i}", "message": {"id": f"m{i}", "model": model, "content": content,
+            "usage": {"input_tokens": 0, "cache_read_input_tokens": read, "cache_creation_input_tokens": write,
+                      "cache_creation": {"ephemeral_1h_input_tokens": write, "ephemeral_5m_input_tokens": 0},
+                      "output_tokens": out}}}
+
+
+def write_session(root, name, rows):
+    p = root / "proj" / f"{name}.jsonl"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+
+
+def test_prices_and_rereads():
+    total, reread = w.turn_cost("opus", {"cache_read_input_tokens": 1_000_000, "output_tokens": 0})
+    assert round(reread, 2) == 0.40 and round(total, 2) == 0.40
+    total, _ = w.turn_cost("haiku", {"input_tokens": 1_000_000, "output_tokens": 1_000_000})
+    assert round(total, 2) == 0.60
+
+
+def test_scan_finds_big_session_cold_restart_and_waiting(tmp_path):
+    t = time.strftime("%Y-%m-%dT%H:", time.localtime())
+    rows = [turn(1, t + "00:00", write=40_000),
+            turn(1, t + "00:00", write=40_000),            # same message logged twice: count once
+            turn(2, t + "01:00", read=200_000, cmd="sleep 600 && gh pr view 1")]
+    later = time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(time.time() + 7200))
+    rows.append(turn(3, later, write=50_000))              # came back two hours later
+    write_session(tmp_path, "big", rows)
+    write_session(tmp_path, "small", [turn(9, t + "02:00", model="claude-haiku-5-5", out=10)])
+    r = w.scan(tmp_path, since=time.time() - 86400)
+    assert len(r["sessions"]) == 2
+    big = r["sessions"][str(tmp_path / "proj" / "big.jsonl")]
+    assert big["turns"] == 3 and big["peak"] == 200_000
+    assert r["cold"] == 1 and r["waits"] == 1
+    text = w.report(r, 1)
+    assert "past 150k tokens: 1 of 2" in text and "look at this one" in text
