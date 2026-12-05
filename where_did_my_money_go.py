@@ -6,7 +6,8 @@ Run it:
     python3 where_did_my_money_go.py --days 7
 
 It reads the session logs Claude Code already keeps on your machine
-(~/.claude/projects/*/*.jsonl). Nothing is sent anywhere. No API key needed.
+(~/.claude/projects/*/*.jsonl, plus subagent runs in
+*/<session>/subagents/*.jsonl). Nothing is sent anywhere. No API key needed.
 
 It answers five questions:
   1. What would my usage cost at API prices, and which model ate it?
@@ -99,7 +100,10 @@ def scan(root: Path, since: float) -> dict:
     by_model = defaultdict(float)
     sessions = {}
     totals = {"cost": 0.0, "reread": 0.0, "cold": 0, "cold_cost": 0.0, "waits": 0}
-    for path in root.glob("*/*.jsonl"):
+    # Subagent runs live one folder down, in <session>/subagents/. Skip them and
+    # you miss every helper agent's bill.
+    paths = list(root.glob("*/*.jsonl")) + list(root.glob("*/*/subagents/*.jsonl"))
+    for path in paths:
         try:
             if path.stat().st_mtime < since:
                 continue
@@ -107,7 +111,7 @@ def scan(root: Path, since: float) -> dict:
         except OSError:
             continue
         seen, last_t = set(), 0.0
-        s = {"cost": 0.0, "peak": 0, "turns": 0, "project": path.parent.name, "title": ""}
+        s = {"cost": 0.0, "peak": 0, "turns": 0, "project": (path.parents[2] if path.parent.name == "subagents" else path.parent).name, "title": ""}
         with fh:
             for line in fh:
                 if '"usage"' not in line and '"tool_use"' not in line:
